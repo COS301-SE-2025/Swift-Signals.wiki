@@ -7,6 +7,7 @@ SwifSignals is an intelligent traffic simulation and optimization tool that mode
 - Simulation of different traffic patterns
 - Optimization algorithms for signal timing
 - REST API for integration
+- SUMO enabled simulations
 
 ## Quick Links
 - [Getting Started](Getting-Started)
