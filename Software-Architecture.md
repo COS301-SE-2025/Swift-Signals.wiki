@@ -17,6 +17,32 @@ The system is composed of the following core micro-services:
 ## High-Level Diagram
 ![Architecture Diagram](path/to/image.png)
 
+```mermaid 
+architecture-beta
+    group SS (cloud)[Swift Signals]
+
+    service fe   (database) [Frontend] in SS
+    service api  (internet) [API Gateway] in SS
+    service user (database) [User Auth] in SS
+    service sim  (database) [Simulation] in SS
+    service opt  (database) [Optimisation] in SS
+    service con  (database) [Controller] in SS
+    junction jL
+    junction jC
+    junction jR
+
+    fe   : B -- T : api
+    api  : B -- T : jC
+    jL   : R -- L : jC
+    jC   : R -- L : jR
+    user : T -- B : jL
+    sim  : T -- B : jC
+    con  : T -- B : jR
+    sim  : R -- L : con
+    con  : R -- L : opt
+```
+
+
 > All services communicate via HTTP or gRPC, with a focus on separation of concerns and loose coupling.
 
 ## Key Design Principles
