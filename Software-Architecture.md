@@ -19,27 +19,24 @@ The system is composed of the following core micro-services:
 
 ```mermaid 
 architecture-beta
-    group SS (cloud)[Swift Signals]
 
-    service fe   (database) [Frontend] in SS
-    service api  (internet) [API Gateway] in SS
-    service user (database) [User Auth] in SS
-    service sim  (database) [Simulation] in SS
-    service opt  (database) [Optimisation] in SS
-    service con  (database) [Controller] in SS
+    service fe (database) [Frontend]
+    service api (internet) [API Gateway]
+    service user (database) [User Auth]
+    service sim (database) [Simulation]
+    service opt (database) [Optimisation]
+    service con (database) [Controller]
     junction jL
-    junction jC
     junction jR
 
-    fe   : B -- T : api
-    api  : B -- T : jC
-    jL   : R -- L : jC
-    jC   : R -- L : jR
-    user : T -- B : jL
-    sim  : T -- B : jC
-    con  : T -- B : jR
-    sim  : R -- L : con
-    con  : R -- L : opt
+    fe: B -- T : api
+    api: L -- R : jL
+    api: R -- L : jR
+    api: B -- T : sim
+    jL: B -- T : user
+    jR: B -- T : con
+    sim: R -- L : con
+    con: R -- L : opt
 ```
 
 
@@ -54,3 +51,28 @@ architecture-beta
 
 ---
 
+## Sequence Diagram of Optimisation Request
+```mermaid
+sequenceDiagram
+    actor User
+    participant FE as Frontend
+    participant API as API Gateway
+    participant CTRL as Controller Service
+    participant SIM as Simulation Service
+    participant AI as AI Optimization Service
+    User ->> FE: Click "Optimise"
+    FE ->> API: POST /optimise
+    API ->> CTRL: Forward request
+    CTRL ->> SIM: GET /simulation/:id
+    SIM -->> CTRL: Return simulation data
+    CTRL ->> AI: Send data for optimization
+    AI ->> AI: Run optimization algorithm
+    AI -->> CTRL: Return optimized data
+    CTRL ->> SIM: POST /simulation/:id/update
+    CTRL ->> API: Notify optimization done
+    API -->> FE: Optimization complete
+    FE ->> API: GET /simulation/:id
+    API ->> SIM: Forward data request
+    SIM -->> API: Return updated simulation
+    API -->> FE: Return simulation data
+```
