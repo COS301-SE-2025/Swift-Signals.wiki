@@ -92,7 +92,7 @@ These branches allow teams to work independently on their respective domains.
 
 ---
 
-## Summary of Flow
+## 📌 Summary of Flow
 ```mermaid
 graph TD
   A[feature/*] --> B[microservice/*]
@@ -103,3 +103,52 @@ graph TD
 ```
 
 ---
+
+## 🖼️ Example of Git Branching Strategy Diagram
+
+```mermaid
+gitGraph
+   commit id: "Initial commit"
+   commit id: "v1.0 Release"
+   branch dev
+   commit id: "Integration setup"
+
+   branch user-service
+   checkout user-service
+   commit id: "User service base"
+   branch feature/user-auth
+   commit id: "Add login endpoint"
+   checkout user-service
+   merge feature/user-auth
+   commit id: "Merged login feature"
+
+   checkout dev
+   merge user-service
+   commit id: "Merged user-service into dev"
+
+   branch simulation-service
+   checkout simulation-service
+   commit id: "Sim base"
+   branch feature/sim-ui
+   commit id: "Add UI sync"
+   checkout simulation-service
+   merge feature/sim-ui
+   commit id: "Merged sim feature"
+
+   checkout dev
+   merge simulation-service
+   commit id: "Merged sim into dev"
+
+   checkout main
+   merge dev
+   commit id: "Production release"
+
+   branch hotfix/fix-auth
+   checkout hotfix/fix-auth
+   commit id: "Fix auth bug"
+   checkout main
+   merge hotfix/fix-auth
+   commit id: "Hotfix merged to main"
+   checkout dev
+   merge hotfix/fix-auth
+   commit id: "Hotfix merged to dev"
