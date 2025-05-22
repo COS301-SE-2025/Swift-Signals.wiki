@@ -18,14 +18,25 @@ The system is composed of the following core micro-services:
 ![Architecture Diagram](path/to/image.png)
 
 ```mermaid 
+---
+icons:
+    - name: carbon
+      url: https://unpkg.com/@iconify-json/carbon/icons.json
+---
 architecture-beta
 
-    service fe (database) [Frontend]
-    service api (internet) [API Gateway]
-    service user (database) [User Auth]
-    service sim (database) [Simulation]
-    service opt (database) [Optimisation]
-    service con (database) [Controller]
+    group userGroup(cloud)[User Service]
+    group simGroup(cloud)[Simulation Service]
+    group aiGroup(cloud)[Optimisation Service]
+
+    service fe     (database) [Frontend]
+    service api    (internet) [API Gateway]
+    service user   (database) [User Auth] in userGroup
+    service userDB (database) [UserDB] in userGroup
+    service sim    (internet) [Simulation] in simGroup
+    service simDB  (database) [SimDB] in simGroup
+    service opt    (database) [Optimisation] in aiGroup
+    service con    (database) [Controller]
     junction jL
     junction jR
 
@@ -33,7 +44,9 @@ architecture-beta
     api: L -- R : jL
     api: R -- L : jR
     api: B -- T : sim
+    sim: B -- T : simDB
     jL: B -- T : user
+    user: B -- T : userDB
     jR: B -- T : con
     sim: R -- L : con
     con: R -- L : opt
