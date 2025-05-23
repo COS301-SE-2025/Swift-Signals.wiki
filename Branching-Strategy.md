@@ -4,6 +4,18 @@ Swift Signals follows a structured and scalable Git branching model tailored for
 
 ---
 
+## 📌 Summary of Flow
+```mermaid
+graph TD
+  A[feature/*] --> B[microservice/*]
+  B --> C[dev]
+  C --> D[main]
+  E[hotfix] <--> D
+  E <--> C
+```
+
+---
+
 ## 🌳 Permanent Branches
 
 We maintain the following long-lived branches:
@@ -89,18 +101,6 @@ These branches allow teams to work independently on their respective domains.
   - `dev` ✅ (to keep environments in sync)
 
 > 💡 Note: If the issue affects unreleased code, consider branching from `dev` instead.
-
----
-
-## 📌 Summary of Flow
-```mermaid
-graph TD
-  A[feature/*] --> B[microservice/*]
-  B --> C[dev]
-  C --> D[main]
-  E[hotfix] --> D
-  E --> C
-```
 
 ---
 
