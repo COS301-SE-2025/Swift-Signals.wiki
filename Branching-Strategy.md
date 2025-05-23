@@ -152,3 +152,4 @@ gitGraph
    checkout dev
    merge hotfix/fix-auth
    commit id: "Hotfix merged to dev"
+```
