@@ -1,6 +1,6 @@
-# SwifSignals
+# Swift Signals
 
-SwifSignals is an intelligent traffic simulation and optimization tool that models and improves intersection efficiency using real-time data and configurable simulations.
+Swift Signals is an intelligent traffic simulation and optimization tool that models and improves intersection efficiency using real-time data and configurable simulations.
 
 ## Key Features
 - JSON-configurable traffic layouts
