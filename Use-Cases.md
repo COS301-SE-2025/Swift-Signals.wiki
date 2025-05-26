@@ -94,6 +94,36 @@ Users can improve the performance of any existing simulation with a single click
 - The traffic light and form elements should use Tailwind CSS for consistent styling.
 - The page should use a light color scheme with a gradient background and shadow effects for a modern look.
 
+### Sign-Up Screen
+
+#### Sign-Up Form Functionality
+- Given I am on the sign-up page, I should see a form with fields for username, email, and password.
+- When I enter text in the username field, the input should update the username state.
+- When I enter text in the email field, the input should update the email state.
+- When I enter text in the password field, the input should update the password state.
+- When I submit the form with all fields filled, the system should log the input values and redirect me to the login page.
+- When I submit the form with any field empty, the system should display a console message indicating that all fields must be filled.
+
+#### Traffic Light Indicator
+- Given I am on the sign-up page, I should see a traffic light component with red, yellow, and green lights.
+- When the username field is empty, the red light should appear inactive (dimmed with a neutral border).
+- When I enter text in the username field, the red light should activate (bright with a glowing effect and distinct border).
+- When I enter text in the email field, the yellow light should activate (bright with a glowing effect and distinct border).
+- When I enter text in the password field, the green light should activate (bright with a glowing effect and distinct border).
+- The traffic light should have a modern, visually appealing design with smooth transitions and shadow effects.
+
+#### Navigation
+- Given I am on the sign-up page, I should see a "Login here" link.
+- When I click the "Login here" link, I should be redirected to the login page.
+- When I successfully submit the sign-up form, I should be redirected to the login page.
+
+#### Visual and Accessibility Requirements
+- The sign-up page should have a responsive design, adapting to mobile and desktop screens.
+- The page should include a logo and a welcome message ("Welcome to Swift Signals") at the top.
+- Form inputs should have accessible labels (e.g., using sr-only for screen readers).
+- The traffic light and form elements should use Tailwind CSS for consistent styling.
+- The page should use a light color scheme with a gradient background and shadow effects for a modern look.
+
 ### Authentication
 
 - As a **user**,  
