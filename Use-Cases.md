@@ -124,6 +124,50 @@ Users can improve the performance of any existing simulation with a single click
 - The traffic light and form elements should use Tailwind CSS for consistent styling.
 - The page should use a light color scheme with a gradient background and shadow effects for a modern look.
 
+### Dashboard Screen
+
+#### Summary Cards
+- Given I am on the dashboard page, I should see three summary cards displaying:
+- - Total Intersections (e.g., "24") with a road icon.
+- - Active Simulations (e.g., "8") with a play icon.
+- - Optimization Runs (e.g., "156") with a chart line icon.
+- Each card should have a consistent design with Tailwind CSS styling, including icons in distinct colors (blue, green, purple) and a clean layout.
+
+#### Quick Actions
+- Given I am on the dashboard page, I should see three quick action buttons:
+- - "New Intersection" with a plus icon.
+- - "Run Simulation" with a play icon.
+- - "View Map" with a map icon.
+- Each button should have a distinct background color (indigo, green, purple) and hover effects.
+- Clicking the buttons should be clickable but currently log no action (placeholder functionality).
+
+##### Recent Simulations Table
+- Given I am on the dashboard page, I should see a table listing recent simulations with columns for:
+- - ID (e.g., "#1234").
+- - Intersection (e.g., "Main St & 5th Ave").
+- - Status (e.g., "Complete", "Running", "Failed").
+- - Actions (e.g., "View Details" button).
+- The status should display with color-coded badges (green for Complete, yellow for Running, red for Failed).
+- The "View Details" button should be styled as a clickable link but currently log no action.
+
+#### Traffic Volume Chart
+- Given I am on the dashboard page, I should see a line chart displaying traffic volume over time (e.g., 6 AM to 10 AM).
+- The chart should use Chart.js with a gradient fill (red-to-transparent), smooth line tension, and customized tooltips styled with Tailwind CSS colors.
+- The chart should be responsive, with no grid lines on the x-axis, light grid lines on the y-axis, and formatted tick labels.
+- The chart should clean up properly when the component unmounts to prevent memory leaks.
+
+#### Top Intersections Section
+- Given I am on the dashboard page, I should see a section listing the top intersections by vehicle volume (e.g., "Main St & 5th Ave: 15,000 vehicles").
+- The section should include an "Avg Daily Volume" summary (e.g., "12,000 vehicles").
+- The data should be displayed in a clean, bordered list with Tailwind CSS styling.
+
+#### Visual and Accessibility Requirements
+- The dashboard should include a Navbar at the top and a Footer at the bottom, consistent with the application's design.
+- The page should have a responsive layout, adapting to mobile and desktop screens using a grid system for larger screens.
+- The page should use a light background (gray-100) with dark mode support (gray-900).
+- All text, including headings, should be styled with Tailwind CSS for consistency and readability.
+- The chart and table should be accessible, with clear labels and color contrasts suitable for screen readers and visual clarity.
+
 ### Authentication
 
 - As a **user**,  
