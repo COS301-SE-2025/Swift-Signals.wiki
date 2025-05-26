@@ -59,6 +59,41 @@ Users can improve the performance of any existing simulation with a single click
 
 # 📋 Formal User Stories
 
+### Login Screen
+
+#### Login Form Functionality
+- Given I am on the login page, I should see a form with fields for username and password.
+- When I enter text in the username field, the input should update the username state.
+- When I enter text in the password field, the input should update the password state.
+- When I submit the form with both fields filled, the system should log the input values and redirect me to the dashboard page.
+- When I submit the form with either field empty, the system should display a console message indicating that all fields must be filled.
+
+#### Traffic Light Indicator
+- Given I am on the login page, I should see a traffic light component with red, yellow, and green lights.
+- When the username field is empty, the red and yellow lights should appear inactive (dimmed with a neutral border).
+- When I enter text in the username field, the red and yellow lights should activate (bright with a glowing effect and distinct border).
+- When I enter text in the password field, the green light should activate (bright with a glowing effect and distinct border).
+- The traffic light should have a modern, visually appealing design with smooth transitions and shadow effects.
+
+#### Forgot Password Modal
+- Given I am on the login page, I should see a "Forgot Password?" link.
+- When I click the "Forgot Password?" link, a modal should appear with an email input field and "Cancel" and "Send Reset Link" buttons.
+- When I enter an email and click "Send Reset Link," the system should log the email and close the modal.
+- When I click "Cancel," the modal should close without logging any data.
+- The modal should be styled consistently with the login page and appear centered with a semi-transparent background.
+
+#### Navigation
+- Given I am on the login page, I should see a "Register Here" link.
+- When I click the "Register Here" link, I should be redirected to the signup page.
+- When I successfully submit the login form, I should be redirected to the dashboard page.
+
+#### Visual and Accessibility Requirements
+- The login page should have a responsive design, adapting to mobile and desktop screens.
+- The page should include a logo and a welcome message ("Welcome to Swift Signals") at the top.
+- Form inputs should have accessible labels (e.g., using sr-only for screen readers).
+- The traffic light and form elements should use Tailwind CSS for consistent styling.
+- The page should use a light color scheme with a gradient background and shadow effects for a modern look.
+
 ### Authentication
 
 - As a **user**,  
