@@ -1,8 +1,8 @@
-# Swift Signals Architecture
+# 🚦Swift Signals Architecture
 
 Swift Signals uses a modern, micro-services based architecture in its design. This allows us to easily scale components of the system independently from one another, and improves the maintainability of the system overall.
 
-## Overview
+## 🧩 Overview
 
 The system is composed of the following core micro-services:
 
@@ -14,7 +14,7 @@ The system is composed of the following core micro-services:
 - **Metrics Service**: Collects and serves statistics about simulation runs and AI performance.
 - **Controller Service**: Acts as a coordinator between the Simulation Service and the AI Service, ensuring smooth data flow and trigger sequencing.
 
-## High-Level Diagram
+## 🖼️ High-Level Diagram
 ![Architecture Diagram](path/to/image.png)
 
 ```mermaid 
@@ -25,29 +25,36 @@ icons:
 ---
 architecture-beta
 
-    group userGroup(cloud)[User Service]
-    group simGroup(cloud)[Simulation Service]
-    group aiGroup(cloud)[Optimisation Service]
+    group userGroup(server)[User Service]
+    group simGroup(server)[Simulation Service]
+    group aiGroup(server)[Optimisation Service]
+    group metGroup(server)[Metrics Service]
 
-    service fe     (database) [Frontend]
+    service fe     (disk) [Frontend]
     service api    (internet) [API Gateway]
-    service user   (database) [User Auth] in userGroup
+    service user   (internet) [User Auth] in userGroup
     service userDB (database) [UserDB] in userGroup
     service sim    (internet) [Simulation] in simGroup
     service simDB  (database) [SimDB] in simGroup
-    service opt    (database) [Optimisation] in aiGroup
-    service con    (database) [Controller]
+    service opt    (internet) [Optimisation] in aiGroup
+    service con    (internet) [Controller]
+    service met    (internet) [Metrics] in metGroup
+    service metDB  (database) [StatsDB] in metGroup
     junction jL
+    junction jLL
     junction jR
 
     fe: B -- T : api
     api: L -- R : jL
+    jLL: R -- L : jL
     api: R -- L : jR
     api: B -- T : sim
     sim: B -- T : simDB
     jL: B -- T : user
     user: B -- T : userDB
     jR: B -- T : con
+    jLL : B -- T : met
+    met : B -- T : metDB
     sim: R -- L : con
     con: R -- L : opt
 ```
@@ -55,7 +62,7 @@ architecture-beta
 
 > All services communicate via HTTP or gRPC, with a focus on separation of concerns and loose coupling.
 
-## Key Design Principles
+## 🎯 Key Design Principles
 
 - **Scalability**: Each service can be scaled independently.
 - **Modularity**: Clear separation of responsibilities.
@@ -64,7 +71,7 @@ architecture-beta
 
 ---
 
-## Sequence Diagram of Optimisation Request
+## 🔄 Sequence Diagram of Optimisation Request
 ```mermaid
 sequenceDiagram
     actor User
