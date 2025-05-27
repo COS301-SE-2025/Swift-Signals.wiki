@@ -1,11 +1,26 @@
 # 👥 User Backgrounds
 
-Swift Signals is designed for two main user groups:
+Swift Signals is built with two distinct user groups in mind, each defined by their background, expertise, and motivation for engaging with the platform:
 
-- 🏛️ **Traffic Departments**
-- 🧠 **Aspiring Traffic Engineers / Hobbyists**
+🏛️ Traffic Departments
+These users represent official entities responsible for managing and improving road traffic infrastructure. They are typically employed by municipalities, city councils, or government transport agencies.
 
-Both user groups share access to the core functionality, but may use different features depending on their needs.
+Characteristics:
+- Operate in structured, regulatory environments.
+- Possess domain knowledge in traffic engineering and urban planning.
+- Prioritize reliability, accuracy, and measurable improvements in traffic flow.
+- Often work within teams, requiring collaboration and role-based system access.
+- Value data-driven decision-making and visual reporting to support operational planning.
+
+🧠 Aspiring Traffic Engineers / Hobbyists
+This group includes students, academic researchers, urban planning enthusiasts, and technology hobbyists with an interest in traffic optimization and simulation.
+
+Characteristics:
+- Motivated by curiosity, learning, or personal interest in intelligent transport systems.
+- Come from varied technical backgrounds, ranging from engineering to data science.
+- Tend to explore systems in a self-directed, experimental manner.
+- Value intuitive interfaces, transparent models, and educational insights.
+- Are not bound by institutional constraints and often use the system informally.
 
 ---
 # 🧩 Use Cases
