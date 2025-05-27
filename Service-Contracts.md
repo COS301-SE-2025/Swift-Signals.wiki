@@ -7,7 +7,7 @@ This document defines the service contracts for all microservices in the Swift S
 |:-------------------:|:---------------------------------------------------------|:---------:|:-------:|
 | `user-auth-service` | Handles user registration, login, and admin privileges   | gRPC      | ❌      |
 | `simulation-service`| Manages intersection and traffic simulations             | gRPC      | ❌      |
-| `ai-service`        | Optimises simulations using AI models (e.g. SUMO + ML)   | gRPC      | ❌      |
+| `optimization-service`        | Optimises simulations using AI models (e.g. SUMO + ML)   | gRPC      | ❌      |
 | `api-gateway`       | Single entry point for frontend requests (REST → gRPC)   | REST/gRPC | ✅      |
 
 
