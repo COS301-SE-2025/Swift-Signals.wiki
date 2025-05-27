@@ -7,7 +7,7 @@ This document defines the service contracts for all microservices in the Swift S
 |:-------------------:|:---------------------------------------------------------|:---------:|:-------:|
 | `user-auth-service` | Handles user registration, login, and admin privileges   | gRPC      | ❌      |
 | `simulation-service`| Manages intersection and traffic simulations             | gRPC      | ❌      |
-| `ai-service`        | Optimizes simulations using AI models (e.g. SUMO + ML)   | gRPC      | ❌      |
+| `ai-service`        | Optimises simulations using AI models (e.g. SUMO + ML)   | gRPC      | ❌      |
 | `api-gateway`       | Single entry point for frontend requests (REST → gRPC)   | REST/gRPC | ✅      |
 
 
@@ -117,16 +117,16 @@ Receives simulation configurations and performs optimization using AI (e.g. SUMO
 
 ### 📁 Proto File: [optimisation.proto](TODO: add link)
 ```proto
-service AIService {
-  rpc OptimizeSimulation(OptimizeRequest) returns (OptimizeResponse);
-  rpc GetOptimizationStatus(StatusRequest) returns (StatusResponse);
+service OptimisationService {
+  rpc OptimiseSimulation(OptimiseRequest) returns (OptimiseResponse);
+  rpc GetOptimisationStatus(StatusRequest) returns (StatusResponse);
 }
 
-message OptimizeRequest {
+message OptimiseRequest {
   string simulation_id = 1;
 }
-message OptimizeResponse {
-  string optimized_simulation_id = 1;
+message OptimiseResponse {
+  string optimised_simulation_id = 1;
   string status = 2; // "queued", "running", "done"
 }
 message StatusRequest {
