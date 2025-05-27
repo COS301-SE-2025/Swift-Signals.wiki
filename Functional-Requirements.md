@@ -1,6 +1,6 @@
 ### R1: Login/Signup
-R1.1: Must allow users to login their existing account details -
-R1.2: If user does not have an account, allow user to create account
+R1.1: Must allow users to login their existing account details
+-R1.2: If user does not have an account, allow user to create account
 R1.3: Once registered, allow users to login
 R1.4: Allow users to switch between light/dark mode.
 
