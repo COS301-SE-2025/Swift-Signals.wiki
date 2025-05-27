@@ -110,7 +110,7 @@ enum Status {
 ```
 
 
-## 🧠 ai-service
+## ⏱️ optimisation-service
 
 ### 📌 Overview
 Receives simulation configurations and performs optimization using AI (e.g. SUMO + heuristics or ML models). Responds with a new simulation state or recommended light timings.
