@@ -35,7 +35,7 @@ All users should be able to:
 
 ## Create a New Simulation
 
-![Use case for creating a simulation](docs/diagrams/Create_Simulations.png)
+![Use case for creating a simulation](/docs/diagrams/Create_Simulations.png)
 
 ### Description
 Allows a user to create a new traffic simulation for a single intersection. The user provides basic attributes and then manually configures the simulation's parameters.
@@ -69,7 +69,7 @@ The user must be authenticated and logged into the system.
 
 ## Run a Simulation
 
-![Use case for running a simulation](docs/diagrams/Run_Simulations.png)
+![Use case for running a simulation](/docs/diagrams/Run_Simulations.png)
 
 ### Description
 Allows a user to execute a saved simulation, review the results, and optionally run an optimization to find better traffic flow parameters.
@@ -101,7 +101,7 @@ A simulation must have been successfully created and saved in the system.
 
 ## View and Manage Simulations
 
-![Use case for creating a simulation](docs/diagrams/View_Simulations.png)
+![Use case for creating a simulation](/docs/diagrams/View_Simulations.png)
 
 ### Description
 Allows the user to view a list of all their saved simulations, filter the list to find specific ones, and delete simulations that are no longer needed.
