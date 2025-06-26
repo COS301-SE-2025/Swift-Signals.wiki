@@ -8,5 +8,6 @@
 - [Non-Functional Requirements](Non-Functional-Requirements)
 - [Technology Requirements](Technology-Requirements)
 - [Coding Standards](Coding-Standards)
+- [Branching Strategy](Branching-Strategy)
 - [Service Contracts](Service-Contracts)
 - [Optimization Details](Optimization-Details)
