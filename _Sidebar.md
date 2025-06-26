@@ -2,6 +2,7 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Use Cases](Use-Cases)
+- [Domain Model](Domain-Model)
 - [Architecture](Software-Architecture)
 - [Functional Requirements](Functional-Requirements)
 - [Non-Functional Requirements](Non-Functional-Requirements)
