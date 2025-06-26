@@ -21,6 +21,3 @@ This GitHub repository hosts the **source code**, **documentation**, and **usage
 - [Non-functional Requirements](Non-functional-Requirements)
 - [Coding Standards](Coding-Standards)
 - [Technology Requirements](Technology-Requirements)
-- [Features](Features)
-- [API Reference](API-Reference)
-- [Database Format](Database-Format)
