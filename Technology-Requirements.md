@@ -31,11 +31,19 @@ Swift Signals is a web-based, microservices-driven traffic simulation and optimi
 * **Justification:**
   * JWT ensures secure, scalable user sessions while PostgreSQL provides scalable storage for structured data. 
 
+
+#### Intersection Service:
+* **Language:** Go
+* **Function:** Stores intersection information
+* **Database:** MongoDB
+* **Justification:**
+  * MongoDB enables the storage of a large volume of intersection information, and gives flexibility in the way information is stored by the use of JSON documents.
+
 #### Simulation Service:
-* **Language:** Go & Python (integrating SUMO)
+* **Language:** Python (integrating SUMO)
 * **Function:** Executes realistic, configurable traffic simulations
 * **Justification:**
-  * SUMO offers detailed, accurate modelling of urban traffic while Go ensures performance and stability.
+  * SUMO offers detailed, accurate modelling of urban traffic.
 
 #### Optimization Service:
 * **Language:** Go
@@ -50,12 +58,6 @@ Swift Signals is a web-based, microservices-driven traffic simulation and optimi
 * **Database:** PostgreSQL with Prometheus local time-series data
 * **Justification:**
   * Prometheus enables scalable real-time metrics collection crucial for observability.
-
-#### Intersection Service:
-* **Language:** Go
-* **Function:** Orchestrates communication between simulation and optimization components
-* **Justification:**
-  * Ensures reliable coordination of system components, maintaining modularity and fault isolation.
 
 ***
 
@@ -90,7 +92,7 @@ Swift Signals is a web-based, microservices-driven traffic simulation and optimi
 ***
 
 ### Design Principles
-* **Open Source:** Built on open-source tools (SUMO, Prometheus, Grafana)
+* **Open Source:** Built on open-source tools (SUMO, PostgreSQL, MongoDB)
 * **Portability:** Compatible with any Kubernetes-compliant environment
 * **Extensibility:** Supports new intersection models, AI techniques, metrics
 * **Security:** JWT authentication, RBAC, secure gRPC with optional TLS
@@ -100,7 +102,7 @@ Swift Signals is a web-based, microservices-driven traffic simulation and optimi
 ### Quality Requirements & Technology Justification
 
 #### Performance
-* **Requirement:** Real-time data processing, complex simulations, UI response < 2s, optimization < 30s
+* **Requirement:** Complex simulations; UI response < 2s; Optimization < 30s
 * **Technology Justification:** Go's efficiency; SUMO's realism; React + Vite's fast frontend
 
 #### Scalability
@@ -108,11 +110,11 @@ Swift Signals is a web-based, microservices-driven traffic simulation and optimi
 * **Technology Justification:** Microservices, Kubernetes, MongoDB, Prometheus enable elastic scaling
 
 #### Maintainability
-* **Requirement:** Independent service updates, iterative improvements
-* **Technology Justification:** Isolated microservices; strong typing with Go/TypeScript; Tailwind for UI consistency
+* **Requirement:** Independent service updates; Iterative improvements
+* **Technology Justification:** Isolated microservices; Strong typing with Go/TypeScript; Tailwind for UI consistency
 
 #### Security
-* **Requirement:** Robust authentication, secure service communication
+* **Requirement:** Robust authentication; Secure service communication
 * **Technology Justification:** JWT for secure sessions; gRPC for efficient, encrypted inter-service calls
 
 #### Responsiveness
