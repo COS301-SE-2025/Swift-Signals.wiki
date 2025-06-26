@@ -17,7 +17,10 @@ This GitHub repository hosts the **source code**, **documentation**, and **usage
 
 ## Quick Links
 - [Getting Started](Getting-Started)
+- [Functional Requirements](Functional-Requirements)
+- [Non-functional Requirements](Non-functional-Requirements)
+- [Coding Standards](Coding-Standards)
+- [Technology Requirements](Technology-Requirements)
 - [Features](Features)
-- [Coding Standards](https://github.com/COS301-SE-2025/Swift-Signals/wiki/Coding-Standards-and-Practices)
 - [API Reference](API-Reference)
 - [Database Format](Database-Format)
