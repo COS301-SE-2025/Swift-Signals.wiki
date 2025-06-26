@@ -1,8 +1,8 @@
-# 👥 User Backgrounds
+# User Backgrounds
 
 Swift Signals is built with two distinct user groups in mind, each defined by their background, expertise, and motivation for engaging with the platform:
 
-### 🏛️ Traffic Departments
+### Traffic Departments
 These users represent official entities responsible for managing and improving road traffic infrastructure. They are typically employed by municipalities, city councils, or government transport agencies.
 
 Characteristics:
@@ -12,7 +12,7 @@ Characteristics:
 - Often work within teams, requiring collaboration and role-based system access.
 - Value data-driven decision-making and visual reporting to support operational planning.
 
-### 🧠 Aspiring Traffic Engineers / Hobbyists
+### Aspiring Traffic Engineers / Hobbyists
 This group includes students, academic researchers, urban planning enthusiasts, and technology hobbyists with an interest in traffic optimization and simulation.
 
 Characteristics:
@@ -23,56 +23,56 @@ Characteristics:
 - Are not bound by institutional constraints and often use the system informally.
 
 ---
-# 🧩 Use Cases
+# Use Cases
 
-## 🔐 Authentication & Account Management
+## Authentication & Account Management
 
 All users should be able to:
 
-- 🔓 Register, log in, and log out of their accounts
-- 🛠️ Reset forgotten passwords
-- 🗑️ Delete their accounts if desired
+- Register, log in, and log out of their accounts
+- Reset forgotten passwords
+- Delete their accounts if desired
 
 
-## 🛠️ Creating Simulations
+## Creating Simulations
 
 Users can create a simulation of a single traffic intersection. When creating a simulation, users will:
 
-- 🏙️ Add attributes like **name**, **location**, and **road names**
-- 📊 Configure the simulation in one of two ways:
+- Add attributes like **name**, **location**, and **road names**
+- Configure the simulation in one of two ways:
 
-### 🧪 Manual Configuration (for hobbyists / all users)
+### Manual Configuration (for hobbyists / all users)
 
 - Choose variable parameters like:
-  - 🚗 Traffic probabilities for each road
-  - 🚦 Traffic light timing durations
+  - Traffic probabilities for each road
+  - Traffic light timing durations
 
-### 📈 Data-Driven Configuration (for traffic departments)
+### Data-Driven Configuration (for traffic departments)
 
 - Upload **time-series traffic data**
 - The system parses and uses this data to configure the simulation automatically
 
 
-## 📉 Simulation Insights
+## Simulation Insights
 
 After creating a simulation, users can:
 
-- 🔍 View detailed metrics and statistics
-- 📈 Analyze road-specific performance
-- 💾 Save and revisit simulations at any time
+- View detailed metrics and statistics
+- Analyze road-specific performance
+- Save and revisit simulations at any time
 
 
-## 🤖 Optimization Feature
+## Optimization Feature
 
 Users can improve the performance of any existing simulation with a single click:
 
-- 🧠 A **machine learning algorithm** will automatically analyze the simulation and generate **optimized traffic light timings**
-- 💾 The optimized configuration is saved and linked to the original simulation
-- 📊 Users are shown a **side-by-side comparison** of the original and optimized timings and metrics
+- A **machine learning algorithm** will automatically analyze the simulation and generate **optimized traffic light timings**
+- The optimized configuration is saved and linked to the original simulation
+- Users are shown a **side-by-side comparison** of the original and optimized timings and metrics
 
 ---
 
-# 📋 Formal User Stories
+# Formal User Stories
 
 ### Login Screen
 
