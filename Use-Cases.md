@@ -33,6 +33,101 @@ All users should be able to:
 - Reset forgotten passwords
 - Delete their accounts if desired
 
+## Create a New Simulation
+
+### Description
+Allows a user to create a new traffic simulation for a single intersection. The user provides basic attributes and then manually configures the simulation's parameters.
+
+### Trigger
+The user clicks the "New Simulation" button on the Simulations Page.
+
+### Preconditions
+The user must be authenticated and logged into the system.
+
+### Postconditions
+- On Success: A new simulation entity is created, configured, and saved in the system, associated with the user's account. The user is redirected to the "Run Simulation" page for the newly created simulation.
+- On Failure: The system displays an error message, and no simulation is created. The user remains on the creation screen.
+
+### Main Success Scenario (Manual Configuration)
+1. The User clicks the "New Simulation" button.
+2. The System presents a form to define the simulation's attributes.
+3. The User enters a unique Name for the simulation.
+4. The User specifies the Location (e.g., by selecting on a map or typing an address) and provides the Intersection Names for the intersection.
+5. The System displays input fields for variable parameters.
+6. The User enters values for Traffic probabilities for each road and Traffic light timing durations.
+7. The User confirms the creation.
+8. The System validates all provided information.
+9. The System saves the new simulation.
+10. The System redirects the user to the "Simulation Results Page" page for this new simulation.
+
+### Extensions (Alternative Flows)
+### 8a. Validation Fails:
+1. If the System determines that any input is invalid (e.g., name is not unique, probabilities are not valid), it displays a specific error message next to the field(s) in question.
+2. The use case pauses, and the user is allowed to correct the invalid data and re-submit.
+
+## Run a Simulation
+
+### Description
+Allows a user to execute a saved simulation, review the results, and optionally run an optimization to find better traffic flow parameters.
+
+### Trigger
+The user navigates to the Simulation Results page for a specific, saved simulation.
+
+### Preconditions
+A simulation must have been successfully created and saved in the system.
+
+### Postconditions
+- On Success: The simulation is executed, and performance results (e.g., average wait time, vehicle throughput) are displayed as metrics and visualizations. The results of the run are saved.
+
+### Main Success Scenario (Run Simulation)
+1. The User selects a saved simulation from their dashboard.
+2. The System displays the "Run Simulation" page, showing the simulation's current parameters and any previous results.
+3. The User reviews the parameters and, if needed, adjusts them for this specific run.
+4. The User clicks the "Run" button.
+5. The System executes the simulation model using the current set of parameters.
+6. Once complete, the System updates the page to display the new results in charts and statistical readouts.
+7. The System saves the results of this run.
+
+### Extensions (Alternative Flows)
+#### 4a. Run Optimization:
+1. At step 4, the user clicks the "Optimize" button instead of "Run".
+2. The System runs an optimization algorithm on the base parameters.
+3. The System displays a new, "Optimized" set of parameters alongside the original ones.
+4. The user can now click "Run" on either the original or the optimized parameter set to execute the simulation (resuming at step 5 of the Main Success Scenario).
+
+## View and Manage Simulations
+
+### Description
+Allows the user to view a list of all their saved simulations, filter the list to find specific ones, and delete simulations that are no longer needed.
+
+### Trigger
+The user navigates to the "Simulations" Page.
+
+### Preconditions
+The user must be authenticated and logged in.
+
+### Postconditions
+The user has viewed their list of simulations or a simulation has been permanently removed from the system.
+
+### Main Success Scenario (View a Simulation)
+1. The User navigates to the simulations dashboard.
+2. The System retrieves and displays a list of all simulations associated with the user's account, showing key details like Name, Location, and Status.
+3. The User clicks on a the "view button" of a simulation in the list.
+4. The System redirects the user to the "Simulation Results" page (Run a Simulation Use Case) for the selected simulation.
+
+### Extensions (Alternative Flow)
+#### 2a. Filter Simulation List:
+1. At step 2, the user interacts with filter controls (a drop down for intersections).
+2. The user selects a filter criterion.
+3. The System refreshes the list to show only the simulations that match the criterion. The use case continues.
+
+#### 3a. Delete a Simulation:
+
+At step 3, the user clicks the "Delete" icon next to a simulation in the list.
+1. The System presents a confirmation dialog (e.g., "Are you sure you want to delete this simulation?").
+2. The User confirms the deletion.
+3. The System permanently removes the simulation and its associated data from the database.
+4. The System refreshes the simulation list to reflect the removal.
 
 ## Creating Simulations
 
