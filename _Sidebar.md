@@ -1,7 +1,7 @@
 ## Navigation
 - [Home](Home)
-- [Getting Started](Getting Started)
-- [Use Cases](Use Cases)
+- [Getting Started](Getting-Started)
+- [Use Cases](Use-Cases)
 - [Architecture]
 - [Functional Requirements]
 - [Non-Functional Requirements]
