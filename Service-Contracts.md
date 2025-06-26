@@ -1,8 +1,8 @@
-# 📄 Service Contracts – Swift Signals
+# Service Contracts – Swift Signals
 
 This document defines the service contracts for all microservices in the Swift Signals system. It includes gRPC specifications for internal services and REST specifications for the API Gateway.
 
-## 📦 Services Overview
+## Services Overview
 | Service Name        | Description                                              | Protocol  | Public? |
 |:-------------------:|:---------------------------------------------------------|:---------:|:-------:|
 | `user-auth-service` | Handles user registration, login, and admin privileges   | gRPC      | ❌      |
@@ -11,12 +11,12 @@ This document defines the service contracts for all microservices in the Swift S
 | `api-gateway`       | Single entry point for frontend requests (REST → gRPC)   | REST/gRPC | ✅      |
 
 
-## 🧑‍💼 user-auth-service
+## user-auth-service
 
-### 📌 Overview
+### Overview
 Handles user account creation, login, and access control. Only this service interacts with the user database and JWT creation.
 
-### 📁 Proto File: 
+### Proto File: 
 ```proto
 service UserService {
   rpc Signup(SignupRequest) returns (SignupResponse);
@@ -58,12 +58,12 @@ enum Role {
 }
 ```
 
-## 🚦 simulation-service
+## simulation-service
 
-### 📌 Overview
+### Overview
 Handles creation and management of simulation instances, including intersection setup and traffic parameters.
 
-### 📁 Proto File:
+### Proto File:
 ```proto
 service SimulationService {
   rpc CreateSimulation(CreateSimulationRequest) returns (SimulationResponse);
@@ -110,12 +110,12 @@ enum Status {
 ```
 
 
-## ⏱️ optimisation-service
+## optimisation-service
 
-### 📌 Overview
+### Overview
 Receives simulation configurations and performs optimization using AI (e.g. SUMO + heuristics or ML models). Responds with a new simulation state or recommended light timings.
 
-### 📁 Proto File: [optimisation.proto](TODO: add link)
+### Proto File: [optimisation.proto](TODO: add link)
 ```proto
 service OptimisationService {
   rpc OptimiseSimulation(OptimiseRequest) returns (OptimiseResponse);
@@ -144,15 +144,15 @@ enum Status {
 }
 ```
 
-## 🌐 api-gateway
+## api-gateway
 
-### 📌 Overview
+### Overview
 The only public-facing service. Handles REST requests from the frontend, translates them to gRPC requests for backend services, and returns responses.
 
-### 🔐 Authentication
+### Authentication
 Required for all endpoints (except signup/login): **JWT Bearer token**
 
-### 📥 REST Inputs
+### REST Inputs
 | Endpoint | Method | Input Fields | Description |
 | :------- | :----: | :----------- | :---------- |
 | `/auth/signup` | POST | `name`, `surname`, `email`, `password` | Registers a new user |
@@ -162,7 +162,7 @@ Required for all endpoints (except signup/login): **JWT Bearer token**
 | `/simulations` | POST | `intersectionType`,<br>`coordinates`,<br>`lightTiming`,`trafficFlow` | Create a new simulation |
 | `/simulations/{id}/optimise` | POST | (ID in URL) | Starts optimisation for simulation |
 
-### 📤 REST Outputs
+### REST Outputs
 | Endpoint | Method | Response Fields | Description |
 | :------- | :----: | :----------- | :---------- |
 | `/auth/signup` | POST | `userID`, `token` | User ID and JWT |
@@ -172,7 +172,7 @@ Required for all endpoints (except signup/login): **JWT Bearer token**
 | `/simulations` | POST | `simulationID` | Created simulation's ID |
 | `/simulations/{id}/optimise` | POST | `optimisationID`, `status` | Optimisation status |
 
-## 📝 Notes
+## Notes
 - All internal services communicate using **gRPC**
 - External clients use a **REST API** via the API Gateway
 - Fields and message formats follow `.proto` definitions
