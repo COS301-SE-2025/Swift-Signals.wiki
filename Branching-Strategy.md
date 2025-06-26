@@ -1,10 +1,10 @@
-# 🪵 Git Branching Strategy
+# Git Branching Strategy
 
 Swift Signals follows a structured and scalable Git branching model tailored for a **microservices architecture** and **continuous integration**.
 
 ---
 
-## 📌 Summary of Flow
+## Summary of Flow
 ```mermaid
 graph TD
   A[feature/*] --> B[microservice/*]
@@ -16,20 +16,20 @@ graph TD
 
 ---
 
-## 🌳 Permanent Branches
+## Permanent Branches
 
 We maintain the following long-lived branches:
 
-### 🔵 `main`
+### `main`
 - This is the **production-ready** branch.
 - All code here must pass all integration and system tests.
 - Deployments are made from this branch.
 
-### 🟠 `dev`
+### `dev`
 - This is the **integration branch**.
 - Used to test the system as a whole before promoting changes to `main`.
 
-### 🧩 Microservice Branches
+### Microservice Branches
 
 Each microservice has its own permanent branch:
 
@@ -45,7 +45,7 @@ These branches allow teams to work independently on their respective domains.
 
 ---
 
-## 🌱 Feature Branches
+## Feature Branches
 
 - Developers create short-lived **feature branches** off of their respective microservice branches:
   ```bash
@@ -57,7 +57,7 @@ These branches allow teams to work independently on their respective domains.
 
 --- 
 
-## 🔁 Merging Flow
+## Merging Flow
 1. After merging a feature into a microservice branch:
   - Pull the latest changes from `dev` into the microservice branch:
   ```
@@ -69,7 +69,7 @@ These branches allow teams to work independently on their respective domains.
 
 ---
 
-## ✅ CI/CD Integration
+## CI/CD Integration
 
 **GitHub Actions** handles automated testing and validation at each stage of our workflow to ensure quality and stability.
 
@@ -79,32 +79,32 @@ These branches allow teams to work independently on their respective domains.
 | `microservice` → `dev`      | Integration Tests      | ✅ Must pass     |
 | `dev` → `main`              | System / End-to-End Tests | ✅ Must pass |
 
-### 🧪 Test Enforcement
+### Test Enforcement
 
 - Each microservice has its own GitHub Actions workflow that triggers on pull requests.
 - If **any tests fail**, the merge is **blocked automatically**.
 - Integration tests validate interactions across services once code reaches `dev`.
 - System-level tests verify the application as a whole before promoting to `main`.
 
-> ⚠️ **Note**: All tests must complete successfully at each level before proceeding to the next. If any tests fail, the merge is blocked.
+> **Note**: All tests must complete successfully at each level before proceeding to the next. If any tests fail, the merge is blocked.
 
 ---
 
-## 🛠️ Hotfixes
+## Hotfixes
 - A `hotfix` branch is created when urgent fixes are needed in production.
 - Typically, it branches off from `main`:
   ```
   git checkout -b hotfix/fix-name main
   ```
 - Apply the fix, then merge back into:
-  - `main` ✅
-  - `dev` ✅ (to keep environments in sync)
+  - `main` 
+  - `dev` (to keep environments in sync)
 
-> 💡 Note: If the issue affects unreleased code, consider branching from `dev` instead.
+> Note: If the issue affects unreleased code, consider branching from `dev` instead.
 
 ---
 
-## 🖼️ Example of Git Branching Strategy Diagram
+## Example of Git Branching Strategy Diagram
 
 ```mermaid
 gitGraph
