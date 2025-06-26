@@ -1,99 +1,124 @@
-# 🛠️ Swift Signals Technology Requirements
+## Swift Signals Technology Requirements & Justification
+This document provides a detailed overview of the technologies, tools, and environments used to develop and deploy the Swift Signals traffic optimization platform, alongside clear justifications based on system quality requirements.
 
-This document outlines the required technologies, tools, and environments used in the development and deployment of the **Swift Signals** traffic optimization system.
+### System Overview
+Swift Signals is a web-based, microservices-driven traffic simulation and optimization platform for traffic planners and municipalities. It enables intersection configuration, simulation, and AI-driven signal optimization, designed to meet strict performance, scalability, and maintainability goals.
 
----
+***
 
-## 🧩 System Overview
+### Technology Stack and Architecture
 
-Swift Signals is a web-based traffic simulation and optimization platform that helps traffic planners configure and optimize intersection parameters using simulations and AI. The system is designed using a microservices architecture with modern technologies to ensure scalability, maintainability, and performance.
+#### Frontend:
+* **Framework:** React
+* **Build Tool:** Vite
+* **Language:** TypeScript
+* **Styling:** Tailwind CSS
+* **Justification:**
+  * Provides fast, responsive, maintainable UI; ensures consistent styling and seamless user experience.
 
----
+#### API Gateway:
+* **Language:** Go
+* **Functions:** 
+  * Routes requests, handles load balancing, validates authentication, aggregates services.
+* **Communication:** HTTP/gRPC
+* **Justification:**
+  * Go's performance and concurrency handle high traffic loads; gRPC enables efficient secure inter-service communication.
 
-## ⚙️ Technology Stack
+#### User Authentication Service:
+* **Language:** Go
+* **Authentication:** JWT-based login and signup
+* **Database:** PostgreSQL
+* **Justification:**
+  * JWT ensures secure, scalable user sessions while PostgreSQL provides scalable storage for structured data. 
 
-### 🖥️ Frontend
-- **Framework**: React
-- **Build Tool**: Vite
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
+#### Simulation Service:
+* **Language:** Go & Python (integrating SUMO)
+* **Function:** Executes realistic, configurable traffic simulations
+* **Justification:**
+  * SUMO offers detailed, accurate modelling of urban traffic while Go ensures performance and stability.
 
-### 🌐 API Gateway
-- **Language**: Go
-- **Function**: Request routing, load balancing, authentication validation, and service aggregation
-- **Communication**: HTTP/gRPC
+#### Optimization Service:
+* **Language:** Go
+* **Techniques:** Automatic parameter tuning and Genetic Programming algorithms
+* **Function:** Optimizes traffic signal timings based on simulation data
+* **Justification:**
+  * Automatic parameter tuning and Genetic Programming enable efficient search for optimal signal patterns under dynamic traffic conditions.
 
-### 👤 User Authentication Service
-- **Language**: Go
-- **Authentication**: JWT-based login and signup
-- **Database**: MongoDB
+#### Metrics Service:
+* **Language:** Go
+* **Function:** Collects system and simulation metrics
+* **Database:** PostgreSQL with Prometheus local time-series data
+* **Justification:**
+  * Prometheus enables scalable real-time metrics collection crucial for observability.
 
-### 🚦 Simulation Service
-- **Language**: Go + Python (via SUMO integration)
-- **Simulation Engine**: [SUMO (Simulation of Urban MObility)](https://www.eclipse.org/sumo/)
-- **Function**: Run traffic scenarios with configurable intersection parameters
+#### Intersection Service:
+* **Language:** Go
+* **Function:** Orchestrates communication between simulation and optimization components
+* **Justification:**
+  * Ensures reliable coordination of system components, maintaining modularity and fault isolation.
 
-### ⏱️ Optimization Service
-- **Language**: Go 
-- **Techniques**: Swarm Optimisation Algorithms
-- **Function**: Optimise signal timing based on traffic flow, intersection type, etc.
+***
 
-### 📊 Metrics Service
-- **Language**: Go
-- **Function**: Collect statistics (simulation duration, optimization success rate, resource usage)
-- **Database**: Prometheus + local time-series DB
+### Communication Protocols
+* **Inter-service Communication:** gRPC
+* **External API Interfaces:** REST with JSON
+* **API Specifications:** Protobuf definitions maintained in [Service Contracts](Service-Contracts).
 
-### 🧠 Controller Service
-- **Language**: Go
-- **Function**: Orchestrates flow between simulation and AI services
+***
 
----
+### Development and Deployment
+* **Local Deployment:** Minikube, Docker, Kubernetes, Tilt/Skaffold for hot-reload
+* **Production Environments:** 
+  * On-premises servers
+  * Cloud platforms (GCP, AWS, DigitalOcean)
+* **Deployment Features:** Kubernetes orchestration, Docker Registry, load balancing ingress controllers
 
-## 🔗 Communication
+***
 
-- **Protocol**: gRPC for inter-service communication
-- **Gateway Interface**: REST (user-facing) with JSON
-- **API Documentation**: Protobuf definitions (.proto) for all services, linked in the [Service Contracts](Service-Contracts)
+### Observability and Monitoring
 
----
+#### Logging
+* **In-Service:** Zap (GO), Logrus (Go), Python Logging
+* **Aggregation:** Grafana Loki
+* **Collection:** Promtail or Fluent Bit
 
-## 🧪 Development & Deployment
+#### Monitoring 
+* **Metrics:** Prometheus
+* **Dashboards:** Grafana
+* **Exporters:** prometheus/client.golang for Go services
 
-### 🖥️ Local Development
-- **Platform**: [Minikube](https://minikube.sigs.k8s.io/)
-- **Containerization**: Docker
-- **Orchestration**: Kubernetes
-- **Dev Tools**: Tilt, Skaffold (optional for hot-reload / sync)
+***
 
-### ☁️ Target Deployment Environments
-- **Option 1**: On-premises server at client location
-- **Option 2**: Cloud-hosted (e.g., GCP, AWS, DigitalOcean)
-- Must support:
-  - Kubernetes
-  - Docker Registry
-  - Load balancing and ingress controllers
+### Design Principles
+* **Open Source:** Built on open-source tools (SUMO, Prometheus, Grafana)
+* **Portability:** Compatible with any Kubernetes-compliant environment
+* **Extensibility:** Supports new intersection models, AI techniques, metrics
+* **Security:** JWT authentication, RBAC, secure gRPC with optional TLS
 
----
+*** 
 
-## 📋 Observability
+### Quality Requirements & Technology Justification
 
-### 🐞 Logging
-- **In-Service Logging**: Zap (Go), Logrus (Go), or Python logging
-- **Log Aggregation**: [Grafana Loki](https://grafana.com/oss/loki/)
-- **Log Collection**: Promtail or Fluent Bit
+#### Performance
+* **Requirement:** Real-time data processing, complex simulations, UI response < 2s, optimization < 30s
+* **Technology Justification:** Go's efficiency; SUMO's realism; React + Vite's fast frontend
 
-### 📈 Monitoring & Dashboards
-- **Monitoring**: [Prometheus](https://prometheus.io/)
-- **Dashboards**: [Grafana](https://grafana.com/)
-- **Metrics Exporters**: prometheus/client_golang for Go services
+#### Scalability
+* **Requirement:** Scale from single intersections to city-wide; handle large datasets
+* **Technology Justification:** Microservices, Kubernetes, MongoDB, Prometheus enable elastic scaling
 
----
+#### Maintainability
+* **Requirement:** Independent service updates, iterative improvements
+* **Technology Justification:** Isolated microservices; strong typing with Go/TypeScript; Tailwind for UI consistency
 
-## 🧱 Design Principles
+#### Security
+* **Requirement:** Robust authentication, secure service communication
+* **Technology Justification:** JWT for secure sessions; gRPC for efficient, encrypted inter-service calls
 
-- **Open Source Compliance**: All core components are based on open-source libraries (e.g., SUMO, Prometheus, Grafana)
-- **Portability**: Easily deployable on any compliant Kubernetes cluster
-- **Extensibility**: Easily add support for new intersection types, AI models, or metrics
-- **Security**: JWT authentication, RBAC support, secure gRPC with optional TLS
+#### Responsiveness
+* **Requirement:** Fast, seamless user interaction
+* **Technology Justification:** React, Vite, and Tailwind ensure lightweight, high-speed UI
 
----
+***
+
+Swift Signals leverages modern, proven technologies to meet stringent quality demands for performance, scalability, maintainability, and security in traffic optimization.
