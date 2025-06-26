@@ -9,25 +9,25 @@ Swift Signals is a comprehensive traffic optimization system designed to analyze
 ## Quality Requirements
 
 ### Performance
-The system must deliver high-performance capabilities to handle real-time traffic data processing and simulation workloads. Response times for web interface interactions should not exceed 2 seconds under normal load conditions. The simulation service must be capable of processing complex intersection scenarios with hundreds of vehicles within acceptable timeframes. Machine learning inference for traffic optimization should complete within 30 seconds for single intersection analysis. The system must support concurrent users and simultaneous simulation runs without degradation in performance.
+The system must deliver high-performance capabilities to handle realistic traffic data processing and simulation workloads. Response times for web interface interactions should not exceed 2 seconds under normal load conditions. The simulation service must be capable of processing complex intersection scenarios with hundreds of vehicles within acceptable timeframes. Traffic optimization should complete within 30 seconds for single intersection analysis. The system must support concurrent users and simultaneous simulation runs without degradation in performance.
 
 ### Scalability
-Swift Signals is designed to scale horizontally across multiple dimensions. The microservices architecture enables individual services to scale independently based on demand. The system must support scaling from single intersection analysis to city-wide traffic network optimization. Database systems should handle growing volumes of time-series traffic data and simulation results. The AI service must accommodate training and inference workloads that increase with system adoption. Container orchestration through Kubernetes ensures efficient resource utilization and automatic scaling capabilities.
+Swift Signals is designed to scale horizontally across multiple dimensions. The microservices architecture enables individual services to scale independently based on demand. The system must support scaling from single intersection analysis to city-wide traffic network optimization. Database systems should handle growing volumes of time-series traffic data and simulation results. The optimization service must accommodate training and inference workloads that increase with system adoption. Container orchestration through Kubernetes ensures efficient resource utilization and automatic scaling capabilities.
 
 ### Reliability and Availability
-The system requires high availability with a target uptime of 99.5% to support continuous traffic monitoring and optimization. Critical services like the control service and metrics collection must implement redundancy and failover mechanisms. Data persistence layers must include backup and recovery procedures to prevent loss of historical traffic data and trained models. The API gateway should implement circuit breaker patterns to handle service failures gracefully. Health monitoring and alerting systems must provide proactive notification of system issues.
+The system requires high availability with a target uptime of 99.5% to support continuous traffic analysis and optimization. Critical services like the gateway service must implement redundancy and fail-over mechanisms. Data persistence layers must include backup and recovery procedures to prevent loss of historical traffic data and trained models. The API gateway should implement circuit breaker patterns to handle service failures gracefully. Health monitoring and alerting systems must provide proactive notification of system issues.
 
 ### Security
-Security is paramount given the system's potential integration with municipal traffic infrastructure. Authentication and authorization mechanisms must protect against unauthorized access to traffic control functions. API endpoints require rate limiting and input validation to prevent abuse. Sensitive configuration data and model parameters must be encrypted at rest and in transit. The system should implement audit logging for all configuration changes and control actions. Network security policies must isolate internal services from external access points.
+Security is paramount given the system's potential integration with municipal traffic infrastructure. Authentication and authorization mechanisms must protect against unauthorized access to traffic functionality. API endpoints require rate limiting and input validation to prevent abuse. Sensitive configuration data and model parameters must be encrypted at rest and in transit. The system should implement audit logging for all configuration changes and control actions. Network security policies must isolate internal services from external access points.
 
 ### Maintainability
-The codebase must support long-term maintenance and evolution through clear separation of concerns and comprehensive documentation. Each microservice should follow established coding standards and include unit and integration tests. Configuration management through YAML files enables environment-specific deployments without code changes. Service interfaces should be well-defined with comprehensive API documentation to facilitate integration and troubleshooting. API versioning strategies ensure backward compatibility during system updates.
+The code base must support long-term maintenance and evolution through clear separation of concerns and comprehensive documentation. Each microservice should follow established coding standards and include unit and integration tests. Configuration management through YAML files enables environment-specific deployments without code changes. Service interfaces should be well-defined with comprehensive API documentation to facilitate integration and troubleshooting. API versioning strategies ensure backward compatibility during system updates.
 
 ### Extensibility
-The architecture must accommodate future enhancements and integration with external traffic management systems. New intersection types and traffic patterns should be addable without requiring changes to core simulation logic. The AI service should support multiple machine learning algorithms and model types. Plugin architectures enable third-party integrations for traffic data sources and optimization algorithms. The metrics service should accommodate new performance indicators and reporting requirements.
+The architecture must accommodate future enhancements and integration with external traffic management systems. New intersection types and traffic patterns should be addable without requiring changes to core simulation logic. The optimization service should support multiple AI algorithms and model types. Plugin architectures enable third-party integrations for traffic data sources and optimization algorithms. The metrics service should accommodate new performance indicators and reporting requirements.
 
 ### Usability
-The web interface must provide an intuitive experience for traffic engineers and system administrators. Visualization components should clearly present complex traffic data and simulation results. Configuration workflows should guide users through intersection setup and optimization processes. Real-time dashboards must display system status and traffic conditions effectively. Help documentation and user guides should support users of varying technical expertise levels.
+The web interface must provide an intuitive experience for traffic engineers and system administrators. Visualization components should clearly present complex traffic data and simulation results. Configuration workflows should guide users through intersection setup and optimization processes. Real-time simulation dashboards must display system status and traffic conditions effectively. Help documentation and user guides should support users of varying technical expertise levels.
 
 ### Interoperability
 The system must integrate with existing traffic management infrastructure and data sources. Standard protocols and data formats ensure compatibility with third-party traffic monitoring systems. REST APIs enable integration with municipal traffic control centers. Export capabilities allow sharing of optimization results with external planning tools. The system should support common traffic data formats and simulation standards.
@@ -51,7 +51,7 @@ Swift Signals employs a microservices architecture to achieve modularity, scalab
 ## High-Level Diagram
 ![Architecture Diagram](path/to/image.png)
 
-```mermaid 
+<!--```mermaid 
 ---
 icons:
     - name: carbon
@@ -92,32 +92,7 @@ architecture-beta
     sim: R -- L : con
     con: R -- L : opt
 ```
-
-## Sequence Diagram of Optimisation Request
-```mermaid
-sequenceDiagram
-    actor User
-    participant FE as Frontend
-    participant API as API Gateway
-    participant CTRL as Controller Service
-    participant SIM as Simulation Service
-    participant AI as AI Optimization Service
-    User ->> FE: Click "Optimise"
-    FE ->> API: POST /optimise
-    API ->> CTRL: Forward request
-    CTRL ->> SIM: GET /simulation/:id
-    SIM -->> CTRL: Return simulation data
-    CTRL ->> AI: Send data for optimization
-    AI ->> AI: Run optimization algorithm
-    AI -->> CTRL: Return optimized data
-    CTRL ->> SIM: POST /simulation/:id/update
-    CTRL ->> API: Notify optimization done
-    API -->> FE: Optimization complete
-    FE ->> API: GET /simulation/:id
-    API ->> SIM: Forward data request
-    SIM -->> API: Return updated simulation
-    API -->> FE: Return simulation data
-```
+-->
 
 ### API Gateway Pattern
 The API Gateway serves as the single entry point for all client requests, providing essential cross-cutting concerns including request routing, authentication, rate limiting, and HTTP-to-gRPC translation. This pattern simplifies client interactions by presenting a unified REST interface while allowing internal services to communicate efficiently via gRPC. The gateway implements load balancing for downstream services and provides centralized logging and monitoring capabilities.
@@ -131,21 +106,19 @@ Services communicate through asynchronous events using gRPC streaming capabiliti
 ### CQRS (Command Query Responsibility Segregation)
 The metrics service implements CQRS to separate read and write operations for optimal performance. Historical traffic data writes are optimized for ingestion speed, while query operations are optimized for complex analytics and reporting. This separation allows for independent scaling of read and write workloads.
 
+### Layered Architecture
+Each microservice follows a layered architecture pattern, organizing code into distinct layers for improved maintainability and separation of concerns. The **handler** layer manages routing and input validation, serving as the interface between incoming requests and internal logic. The **service** layer contains the core business logic, orchestrating operations across domains. The **database** layer handles data persistence and encapsulates interactions with the underlying storage systems. This structure promotes clean abstractions, simplifies testing, and supports long-term scalability and developer on-boarding.
+
+
 ---
 
 ## Design Patterns
 
 ### Factory Pattern
-The AI service employs the Factory pattern to create appropriate machine learning models based on intersection types and optimization requirements. This pattern enables runtime selection of algorithms and supports extensibility for new optimization approaches.
+The simulation service employs the Factory pattern to create appropriate traffic models based on intersection types and optimization requirements. This pattern enables runtime selection of algorithms and supports extensibility for new optimization approaches.
 
 ### Observer Pattern
-The control service implements the Observer pattern to notify interested parties when traffic light configurations change. This enables real-time updates to the frontend interface and logging of configuration changes for audit purposes.
-
-### Strategy Pattern
-Traffic simulation scenarios use the Strategy pattern to support different intersection types and traffic patterns. This pattern allows the simulation service to handle various intersection configurations through pluggable strategy implementations.
-
-### Command Pattern
-Configuration changes to traffic light timing are implemented using the Command pattern, providing undo capabilities and audit trails. This pattern enables queuing of configuration changes and rollback functionality for testing scenarios.
+The gateway service implements the Observer pattern to notify interested parties when traffic light configurations change. This enables real-time updates to the frontend interface and logging of configuration changes for audit purposes.
 
 ### Singleton Pattern
 Shared resources like database connection pools and configuration managers are implemented as singletons to ensure efficient resource utilization and consistent configuration across service instances.
@@ -188,7 +161,6 @@ Inter-service gRPC communication implements the Circuit Breaker pattern to handl
 - **Response Time**: Web interface interactions must complete within 2 seconds under normal load
 - **Simulation Performance**: Traffic simulations must complete within acceptable timeframes based on intersection complexity
 - **Concurrent Users**: System must support multiple concurrent users without performance degradation
-- **Data Processing**: Time-series data ingestion must keep pace with real-time traffic monitoring requirements
 
 ### Integration Constraints
 - **Third-Party APIs**: Integration with external traffic data sources must handle rate limits and API versioning
