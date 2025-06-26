@@ -2,7 +2,7 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Use Cases](Use-Cases)
-- [Architecture]
+- [Architecture](Software-Architecture)
 - [Functional Requirements]
 - [Non-Functional Requirements]
 - [Technology Requirements]
