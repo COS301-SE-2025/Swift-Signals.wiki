@@ -45,6 +45,26 @@ service UserService {
 }
 ```
 
+### Testing
+```md
+/user-service
+├── /cmd
+├── /internal
+│   ├── /handler
+│   │   ├── /test
+│   │   └── handler.go
+│   ├── /service
+│   │   ├── /test
+│   │   ├── contract.go
+│   │   └── service.go
+│   ├── /db
+│   │   ├── /test
+│   │   ├── contract.go
+│   │   └── repository.go
+│   └── /test
+│       
+```
+
 ## intersection-service
 
 ### Overview
