@@ -9,8 +9,7 @@
 - [Architecture](Software-Architecture)
 - [Service Contracts](Service-Contracts)
 
-- [Getting Started](Getting-Started)
+- [Technical Installation](Getting-Started)
 - [Coding Standards](Coding-Standards)
 - [Branching Strategy](Branching-Strategy)
 
-- [Optimization Details](Optimization-Details)
