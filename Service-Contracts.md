@@ -50,7 +50,7 @@ service UserService {
 ### Overview
 Handles creation and management of intersection instances.
 
-### Proto File:
+### Proto File: [intersection.proto](../blob/main/protos/intersection.proto)
 ```proto
 service IntersectionService {
   rpc CreateIntersection(CreateIntersectionRequest)
@@ -70,7 +70,7 @@ service IntersectionService {
 ### Overview
 Handles running simulations of intersections.
 
-### Proto File:
+### Proto File: [simulation.proto](../blob/main/protos/simulation.proto)
 ```proto
 service SimulationService {
   rpc GetSimulationResults(SimulationRequest)
@@ -85,7 +85,7 @@ service SimulationService {
 ### Overview
 Receives simulation parameters and performs optimization using AI.
 
-### Proto File: 
+### Proto File: [optimisation.proto](../blob/main/protos/optimisation.proto)
 ```proto
 service OptimisationService {
   rpc RunOptimisation(OptimisationParameters) returns (OptimisationParameters);
