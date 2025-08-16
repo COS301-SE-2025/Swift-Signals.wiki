@@ -1,13 +1,16 @@
 ## Navigation
 - [Home](Home)
-- [Getting Started](Getting-Started)
+- [Functional Requirements](Functional-Requirements)
 - [Use Cases](Use-Cases)
 - [Domain Model](Domain-Model)
-- [Architecture](Software-Architecture)
-- [Functional Requirements](Functional-Requirements)
+
 - [Non-Functional Requirements](Non-Functional-Requirements)
 - [Technology Requirements](Technology-Requirements)
+- [Architecture](Software-Architecture)
+- [Service Contracts](Service-Contracts)
+
+- [Getting Started](Getting-Started)
 - [Coding Standards](Coding-Standards)
 - [Branching Strategy](Branching-Strategy)
-- [Service Contracts](Service-Contracts)
+
 - [Optimization Details](Optimization-Details)
