@@ -125,7 +125,7 @@ Required for all endpoints (except signup/login): **JWT Bearer token**
 type ServiceError struct {
 	Code    ErrorCode      `json:"code"`
 	Message string         `json:"message"`
-	Cause   error          `json:"-"` // Don't serialize the original error
+	Cause   error          `json:"-"` 
 	Context map[string]any `json:"context,omitempty"`
 }
 
