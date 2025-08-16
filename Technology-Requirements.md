@@ -123,4 +123,9 @@ Swift Signals is a web-based, microservices-driven traffic simulation and optimi
 
 ***
 
+### Technology Constraints
+- **Open Source Software Only**: All system components must use open-source technologies and libraries to comply with project constraints
+- **Containerization**: All services must be containerized using Docker for consistent deployment across environments
+- **gRPC Communication**: Inter-service communication must use gRPC protocols with Protocol Buffer serialization for high-performance, type-safe communication between microservices
+
 Swift Signals leverages modern, proven technologies to meet stringent quality demands for performance, scalability, maintainability, and security in traffic optimization.
