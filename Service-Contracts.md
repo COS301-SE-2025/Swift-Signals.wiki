@@ -17,7 +17,7 @@ This document defines the service contracts for all microservices in the Swift S
 ### Overview
 Handles user account creation, login, and access control. Only this service interacts with the user database and JWT creation.
 
-### Proto File: [user.proto](protos)
+### Proto File: [user.proto](../blob/main/protos/user.proto)
 ```proto
 service UserService {
   rpc RegisterUser(RegisterUserRequest) returns (UserResponse);
