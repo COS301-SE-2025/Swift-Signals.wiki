@@ -1,5 +1,3 @@
-# Service Contracts – Swift Signals
-
 This document defines the service contracts for all microservices in the Swift Signals system. It includes gRPC specifications for internal services and REST specifications for the API Gateway.
 
 ## Services Overview
