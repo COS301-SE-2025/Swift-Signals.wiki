@@ -84,6 +84,25 @@ service IntersectionService {
   rpc PutOptimisation(PutOptimisationRequest) returns (PutOptimisationResponse);
 }
 ```
+### Testing
+```md
+/intersection-service
+├── /cmd
+├── /internal
+│   ├── /handler
+│   │   ├── /test        //unit tests for handler layer
+│   │   └── handler.go
+│   ├── /service
+│   │   ├── /test        //unit tests for service layer 
+│   │   ├── contract.go
+│   │   └── service.go
+│   ├── /db
+│   │   ├── /test        //unit tests for db layer
+│   │   ├── contract.go
+│   │   └── repository.go
+│   └── /test            //integration tests for intersection-service
+│       
+```
 
 ## simulation-service
 
@@ -139,6 +158,24 @@ Required for all endpoints (except signup/login): **JWT Bearer token**
 | `/simulations/{id}` | GET | `simulationID`, `name`, `...` | Simulation info |
 | `/simulations` | POST | `simulationID` | Created simulation's ID |
 | `/simulations/{id}/optimise` | POST | `optimisationID`, `status` | Optimisation status |
+
+### Testing
+```md
+/api-gateway
+├── /cmd
+├── /internal
+│   ├── /handler
+│   │   ├── /test        //unit tests for handler layer
+│   │   └── ...
+│   ├── /service
+│   │   ├── /test        //unit tests for service layer 
+│   │   └── ...
+│   ├── /client
+│   │   ├── /test        //unit tests for client layer
+│   │   └── ...
+│   └── /test            //integration tests for api-gateway
+│       
+```
 
 ## Uniform Error Handling
 ```go
