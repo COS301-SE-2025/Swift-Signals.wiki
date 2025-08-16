@@ -120,6 +120,29 @@ Required for all endpoints (except signup/login): **JWT Bearer token**
 | `/simulations` | POST | `simulationID` | Created simulation's ID |
 | `/simulations/{id}/optimise` | POST | `optimisationID`, `status` | Optimisation status |
 
+## Uniform Error Handling
+```go
+type ServiceError struct {
+	Code    ErrorCode      `json:"code"`
+	Message string         `json:"message"`
+	Cause   error          `json:"-"` // Don't serialize the original error
+	Context map[string]any `json:"context,omitempty"`
+}
+
+const (
+	ErrValidation    ErrorCode = "VALIDATION_ERROR"
+	ErrNotFound      ErrorCode = "NOT_FOUND"
+	ErrAlreadyExists ErrorCode = "ALREADY_EXISTS"
+	ErrUnauthorized  ErrorCode = "UNAUTHORIZED"
+	ErrForbidden     ErrorCode = "FORBIDDEN"
+	ErrConflict      ErrorCode = "CONFLICT_ERROR"
+	ErrUnavailable   ErrorCode = "UNAVAILABLE_ERROR"
+	ErrDatabase      ErrorCode = "DB_ERROR"
+	ErrInternal      ErrorCode = "INTERNAL_ERROR"
+	ErrExternal      ErrorCode = "EXTERNAL_ERROR"
+)
+```
+
 ## Notes
 - All internal services communicate using **gRPC**
 - External clients use a **REST API** via the API Gateway
