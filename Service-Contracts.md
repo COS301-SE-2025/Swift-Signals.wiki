@@ -42,7 +42,8 @@ service UserService {
 
   rpc MakeAdmin(AdminRequest) returns (google.protobuf.Empty);
   rpc RemoveAdmin(AdminRequest) returns (google.protobuf.Empty);
-}```
+}
+```
 
 ## intersection-service
 
@@ -75,7 +76,8 @@ service SimulationService {
   rpc GetSimulationResults(SimulationRequest)
       returns (SimulationResultsResponse);
   rpc GetSimulationOutput(SimulationRequest) returns (SimulationOutputResponse);
-}```
+}
+```
 
 
 ## optimisation-service
@@ -87,7 +89,8 @@ Receives simulation parameters and performs optimization using AI.
 ```proto
 service OptimisationService {
   rpc RunOptimisation(OptimisationParameters) returns (OptimisationParameters);
-}```
+}
+```
 
 ## api-gateway
 
