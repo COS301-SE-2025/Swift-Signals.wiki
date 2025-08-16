@@ -1,5 +1,5 @@
 ## Navigation
-- [Overview](Home)
+- [Overview](Overview)
 
 #### User & Business
 - [Functional Requirements](Functional-Requirements)
@@ -13,6 +13,6 @@
 - [Service Contracts](Service-Contracts)
 
 #### Development
-- [Technical Installation](Getting-Started)
+- [Technical Installation](Technical Installation)
 - [Coding Standards](Coding-Standards)
 - [Branching Strategy](Branching-Strategy)
