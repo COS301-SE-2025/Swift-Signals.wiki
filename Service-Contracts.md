@@ -5,13 +5,14 @@ This document defines the service contracts for all microservices in the Swift S
 ## Services Overview
 | Service Name        | Description                                              | Protocol  | Public? |
 |:-------------------:|:---------------------------------------------------------|:---------:|:-------:|
-| `user-auth-service` | Handles user registration, login, and admin privileges   | gRPC      | ❌      |
-| `simulation-service`| Manages intersection and traffic simulations             | gRPC      | ❌      |
-| `optimization-service`        | Optimises simulations using AI models (e.g. SUMO + ML)   | gRPC      | ❌      |
+| `user-service` | Handles user registration, login, and admin privileges   | gRPC      | ❌      |
+| `intersection-service`| Handles intersection creation, fetching and storing              | gRPC      | ❌      |
+| `simulation-service`| Runs intersection simulations             | gRPC      | ❌      |
+| `optimization-service`        | Optimises simulations using AI models    | gRPC      | ❌      |
 | `api-gateway`       | Single entry point for frontend requests (REST → gRPC)   | REST/gRPC | ✅      |
 
 
-## user-auth-service
+## user-service
 
 ### Overview
 Handles user account creation, login, and access control. Only this service interacts with the user database and JWT creation.
@@ -19,130 +20,74 @@ Handles user account creation, login, and access control. Only this service inte
 ### Proto File: 
 ```proto
 service UserService {
-  rpc Signup(SignupRequest) returns (SignupResponse);
-  rpc Login(LoginRequest) returns (LoginResponse);
-  rpc WhoAmI(WhoAmIRequest) returns (UserInfoResponse);
-  rpc BanUser(BanUserRequest) returns (BanUserResponse);
-}
+  rpc RegisterUser(RegisterUserRequest) returns (UserResponse);
+  rpc LoginUser(LoginUserRequest) returns (LoginUserResponse);
+  rpc LogoutUser(UserIDRequest) returns (google.protobuf.Empty);
 
-message SignupRequest {
-  string email = 1;
-  string password = 2;
-}
-message SignupResponse {
-  string user_id = 1;
-  string jwt_token = 2;
-}
-message LoginRequest {
-  string email = 1;
-  string password = 2;
-}
-message LoginResponse {
-  string jwt_token = 1;
-}
-message WhoAmIRequest {}
-message UserInfoResponse {
-  string user_id = 1;
-  Role role = 2;
-}
-message BanUserRequest {
-  string user_id = 1;
-}
-message BanUserResponse {
-  bool success = 1;
-}
+  rpc GetUserByID(UserIDRequest) returns (UserResponse);
+  rpc GetUserByEmail(GetUserByEmailRequest) returns (UserResponse);
+  rpc GetAllUsers(GetAllUsersRequest) returns (stream UserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UserResponse);
+  rpc DeleteUser(UserIDRequest) returns (google.protobuf.Empty);
 
-enum Role {
-  user = 0
-  admin = 1
+  rpc GetUserIntersectionIDs(UserIDRequest)
+      returns (stream IntersectionIDResponse);
+  rpc AddIntersectionID(AddIntersectionIDRequest)
+      returns (google.protobuf.Empty);
+  rpc RemoveIntersectionIDs(RemoveIntersectionIDRequest)
+      returns (google.protobuf.Empty);
+
+  rpc ChangePassword(ChangePasswordRequest) returns (google.protobuf.Empty);
+  rpc ResetPassword(ResetPasswordRequest) returns (google.protobuf.Empty);
+
+  rpc MakeAdmin(AdminRequest) returns (google.protobuf.Empty);
+  rpc RemoveAdmin(AdminRequest) returns (google.protobuf.Empty);
+}```
+
+## intersection-service
+
+### Overview
+Handles creation and management of intersection instances.
+
+### Proto File:
+```proto
+service IntersectionService {
+  rpc CreateIntersection(CreateIntersectionRequest)
+      returns (IntersectionResponse);
+  rpc GetIntersection(IntersectionIDRequest) returns (IntersectionResponse);
+  rpc GetAllIntersections(GetAllIntersectionsRequest)
+      returns (stream IntersectionResponse);
+  rpc UpdateIntersection(UpdateIntersectionRequest)
+      returns (IntersectionResponse);
+  rpc DeleteIntersection(IntersectionIDRequest) returns (google.protobuf.Empty);
+  rpc PutOptimisation(PutOptimisationRequest) returns (PutOptimisationResponse);
 }
 ```
 
 ## simulation-service
 
 ### Overview
-Handles creation and management of simulation instances, including intersection setup and traffic parameters.
+Handles running simulations of intersections.
 
 ### Proto File:
 ```proto
 service SimulationService {
-  rpc CreateSimulation(CreateSimulationRequest) returns (SimulationResponse);
-  rpc GetSimulations(GetSimulationsRequest) returns (GetSimulationsResponse);
-  rpc GetSimulationById(GetSimulationByIdRequest) returns (SimulationResponse);
-}
-
-message CreateSimulationRequest {
-  string user_id = 1;
-  IntersectionType intersection_type = 2;
-  repeated float coordinates = 3;
-  string light_timing = 4;
-  int32 traffic_flow = 5;
-  bytes time_series_data = 6; // optional
-}
-
-message SimulationResponse {
-  string simulation_id = 1;
-  Status status = 2;
-}
-
-message GetSimulationsRequest {
-  string user_id = 1;
-}
-message GetSimulationsResponse {
-  repeated SimulationResponse simulations = 1;
-}
-
-message GetSimulationByIdRequest {
-  string simulation_id = 1;
-}
-
-enum IntersectionType {
-  FOUR_WAY = 0;
-  THREE_WAY = 1;
-  ROUNDABOUT = 2;
-}
-
-enum Status {
-  PENDING = 0;
-  RUNNING = 1;
-  COMPLETE = 2;
-}
-```
+  rpc GetSimulationResults(SimulationRequest)
+      returns (SimulationResultsResponse);
+  rpc GetSimulationOutput(SimulationRequest) returns (SimulationOutputResponse);
+}```
 
 
 ## optimisation-service
 
 ### Overview
-Receives simulation configurations and performs optimization using AI (e.g. SUMO + heuristics or ML models). Responds with a new simulation state or recommended light timings.
+Receives simulation parameters and performs optimization using AI.
 
-### Proto File: [optimisation.proto](TODO: add link)
+### Proto File: 
 ```proto
 service OptimisationService {
-  rpc OptimiseSimulation(OptimiseRequest) returns (OptimiseResponse);
-  rpc GetOptimisationStatus(StatusRequest) returns (StatusResponse);
-}
-
-message OptimiseRequest {
-  string simulation_id = 1;
-}
-message OptimiseResponse {
-  string optimised_simulation_id = 1;
-  string status = 2; // "queued", "running", "done"
-}
-message StatusRequest {
-  string simulation_id = 1;
-}
-message StatusResponse {
-  string status = 1;
-  string message = 2;
-}
-
-enum Status {
-  QUEUED = 0;
-  RUNNING = 1;
-  DONE = 2;  
-}
-```
+  rpc RunOptimisation(OptimisationParameters) returns (OptimisationParameters);
+}```
 
 ## api-gateway
 
@@ -178,3 +123,4 @@ Required for all endpoints (except signup/login): **JWT Bearer token**
 - Fields and message formats follow `.proto` definitions
 - All endpoints are secured with **JWT auth**
 - Admin-only actions (e.g., banning users) are restricted by role
+
