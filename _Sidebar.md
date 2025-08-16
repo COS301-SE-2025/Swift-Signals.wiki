@@ -13,6 +13,6 @@
 - [Service Contracts](Service-Contracts)
 
 #### Development
-- [Technical Installation](Technical Installation)
+- [Technical Installation](Technical-Installation)
 - [Coding Standards](Coding-Standards)
 - [Branching Strategy](Branching-Strategy)
