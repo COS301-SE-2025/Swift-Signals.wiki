@@ -51,17 +51,17 @@ service UserService {
 ├── /cmd
 ├── /internal
 │   ├── /handler
-│   │   ├── /test
+│   │   ├── /test        //unit tests for handler layer
 │   │   └── handler.go
 │   ├── /service
-│   │   ├── /test
+│   │   ├── /test        //unit tests for service layer 
 │   │   ├── contract.go
 │   │   └── service.go
 │   ├── /db
-│   │   ├── /test
+│   │   ├── /test        //unit tests for db layer
 │   │   ├── contract.go
 │   │   └── repository.go
-│   └── /test
+│   └── /test            //integration tests for user-service
 │       
 ```
 
