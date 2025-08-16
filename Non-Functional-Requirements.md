@@ -117,11 +117,11 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 # Architectural Patterns
 
 The system makes use of the following patterns:
-- Microserives       (scalability, performance, reliability)
-- Layered            (maintainability, security)
-- API-Gateway        (reliability, security)
-- Event-Driven       (performance)
-- Repository         (security, scalability, reliability, maintainability)
+- Microservices
+- Layered Architecture
+- API-Gateway Pattern
+- Event-Driven Architecture      
+- Repository Pattern 
 
 ### Microservices
 - Enables independent scaling of system services based on demand, allowing traffic optimization components to scale separately from data processing services
@@ -131,6 +131,7 @@ The system makes use of the following patterns:
 - Enables each service to follow established coding standards and include comprehensive testing independently
 
 #### How has it been integrated into Swift Signals?
+```md
 /SwiftSignals
 ├── /frontend
 ├── /api-gateway
@@ -140,6 +141,7 @@ The system makes use of the following patterns:
 ├── /optimization-service
 ├── ...
 └── 
+```
 
 ### Layered Architecture
 - Enforces clear separation of concerns between presentation, business logic, and data layers for improved maintainability
@@ -149,6 +151,7 @@ The system makes use of the following patterns:
 - Facilitates comprehensive API documentation by organizing functionality into logical layer groupings
 
 #### How has it been integrated into Swift Signals?
+```md
 Presentation Layer:
 - frontend
 Access Layer:
@@ -158,6 +161,7 @@ Service Layer:
 - intersection-service
 - simulation-service
 - optimization-service
+```
 
 
 ### API-Gateway Pattern
@@ -168,6 +172,7 @@ Service Layer:
 - Centralizes audit logging for security monitoring and compliance tracking
 
 #### How has it been integrated into Swift Signals?
+```md
 /SwiftSignals
 ├── ...
 ├── /api-gateway
@@ -182,6 +187,7 @@ Service Layer:
 │   └── /swagger
 ├── ...
 └── 
+```
 
 ### Event-Driven Architecture
 - Achieves low-latency communication between services through asynchronous message processing
@@ -190,10 +196,12 @@ Service Layer:
 - Supports concurrent simulation runs without blocking other system operations
 
 #### How has it been integrated into Swift Signals?
+```md
 frontend → (HTTP) api-gateway ↔ (gRPC) user-service
                               ↔ (gRPC) intersection-service
                               ↔ (gRPC) simulation-service
                               ↔ (gRPC) optimization-service
+```
 
 ### Repository Pattern
 - Provides efficient data storage and indexing strategies for user and traffic data
@@ -203,6 +211,7 @@ frontend → (HTTP) api-gateway ↔ (gRPC) user-service
 - Ensures data consistency and integrity across different traffic management operations
 
 #### How has it been integrated into Swift Signals?
+```md
 /SwiftSignals
 ├── ...
 ├── /user-service
@@ -226,6 +235,8 @@ frontend → (HTTP) api-gateway ↔ (gRPC) user-service
 │   └── .mockery.yml
 ├── ...
 └── 
+```
 
 # Architectural Diagram
+
 Coming soon...
