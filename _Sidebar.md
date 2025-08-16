@@ -9,7 +9,6 @@
 ### System & Architecture
 - [Non-Functional Requirements](Non-Functional-Requirements)
 - [Technology Requirements](Technology-Requirements)
-- [Architecture](Software-Architecture)
 - [Service Contracts](Service-Contracts)
 - [Deployment Model](Deployment-Model)
 
