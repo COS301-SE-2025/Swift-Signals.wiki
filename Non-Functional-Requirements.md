@@ -6,13 +6,13 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 ### Scalability
 
 #### Why it matters?
-- There are close to x amount of traffic departments in South Africa and the system needs to be able to handle the necessary volume of users.
+- There are close to 5,500 traffic officers in South Africa and the system needs to be able to handle the necessary volume of users.
 - The system is expected to accommodate future growth of traffic departments.
 - Database systems should handle growing volumes of time-series traffic data and simulation results.
 - The optimization component of the system must accommodate training and inference workloads that increase with system adoption.
 
 #### Key Expectations:
-- The service should be able to handle x amount of users requests per second 
+- The service should be able to handle 5,500 traffic officer requests per second 
 
 ***
 
