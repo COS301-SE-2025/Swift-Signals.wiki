@@ -5,6 +5,7 @@
 - [Functional Requirements](Functional-Requirements)
 - [Use Cases](Use-Cases)
 - [Domain Model](Domain-Model)
+- [User Manual](User-Manual)
 
 ### System & Architecture
 - [Non-Functional Requirements](Non-Functional-Requirements)
