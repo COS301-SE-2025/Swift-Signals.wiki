@@ -41,7 +41,7 @@ Each microservice has its own permanent branch:
 - `optimisation-service`
 
 These branches allow teams to work independently on their respective domains.
-(Note: For git development workflow purposes frontend and api-gateway are treated in the same manner as the microservices)
+> Note: For git development workflow purposes frontend and api-gateway are treated in the same manner as the microservices
 
 ---
 
