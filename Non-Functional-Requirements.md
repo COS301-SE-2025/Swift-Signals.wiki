@@ -109,7 +109,7 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 - API versioning strategies ensure backward compatibility during system updates.
 
 ### Reliability
-- Continuous monitoring with Prometheus and Grafana
+- Continuous monitoring with Elastic Search
 - Redundancy and failover mechanisms to protect critical services.
 - Circuit breaker patterns in communications to prevent cascading failures.
 - Real-time health monitoring and alerts. 
