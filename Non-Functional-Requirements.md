@@ -3,8 +3,55 @@ Swift Signals is designed to meet stringent quality standards, ensuring the plat
 The system is a comprehensive traffic optimization system designed to analyze traffic patterns, simulate intersection performance, and optimize traffic light timing using artificial intelligence algorithms. 
 ***
 
-### Scalability
+## Core System Requirements
 
+### Usability
+#### Why it matters?
+- The system needs to accommodate for both technical experts and non-technical users.
+
+#### Key Expectations:
+- The web interface must provide an intuitive experience for traffic engineers and system administrators.
+- Visualization components should clearly present complex traffic data and simulation results.
+- Help documentation and user guides should support users of varying technical expertise levels.
+
+***
+
+### Extensibility
+#### Why it matters?
+- The system must be capable of seamless integration with existing traffic department infrastructure and real-world data sources.
+- Municipal traffic systems vary widely in their technologies and data formats, requiring flexible integration capabilities.
+- The system should adapt to different regional traffic management requirements and standards.
+
+#### Key Expectations:
+- The system must provide standardized APIs for integration with external traffic management systems.
+- Support for multiple data formats and protocols commonly used by traffic departments (XML, JSON, REST, SOAP, etc.).
+- Plugin architecture to support custom integrations without modifying core system functionality.
+
+***
+
+### Maintainability
+#### Why it matters?
+- The system is expected to be used indefinitely by traffic departments.
+
+#### Key Expectations:
+- The code base must support long-term maintenance and evolution through clear separation of concerns and comprehensive documentation.
+- Each microservice should follow established coding standards and include unit and integration tests.
+
+***
+
+### Reliability
+#### Why it matters?
+- The system requires high availability to support continuous traffic analysis and optimization.
+
+#### Key Expectations:
+- Target uptime of 99.5% ensures continuous system availability.
+- Health monitoring and alerting systems must provide proactive notification of system issues.
+
+***
+
+## Basic System Requirements
+
+### Scalability
 #### Why it matters?
 - There are close to 5,500 traffic officers in South Africa and the system needs to be able to handle the necessary volume of users.
 - The system is expected to accommodate future growth of traffic departments.
@@ -17,7 +64,6 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 ***
 
 ### Performance
-
 #### Why it matters?
 - The system must deliver high-performance capabilities to handle:
     -> realistic traffic data processing 
@@ -33,40 +79,7 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 
 ***
 
-### Usability
-#### Why it matters?
-- The system needs to accommodate for both technical experts and non-technical users.
-
-#### Key Expectations:
-- The web interface must provide an intuitive experience for traffic engineers and system administrators.
-- Visualization components should clearly present complex traffic data and simulation results.
-- Help documentation and user guides should support users of varying technical expertise levels.
-
-***
-
-### Maintainability
-#### Why it matters?
-- The system is expected to be used indefinitely by traffic departments.
-
-#### Key Expectations:
-- The code base must support long-term maintenance and evolution through clear separation of concerns and comprehensive documentation.
-- Each microservice should follow established coding standards and include unit and integration tests.
-
-***
-
-### Reliability
-
-#### Why it matters?
-- The system requires high availability to support continuous traffic analysis and optimization.
-
-#### Key Expectations:
-- Target uptime of 99.5% ensures continuous system availability.
-- Health monitoring and alerting systems must provide proactive notification of system issues.
-
-***
-
 ### Security
-
 #### Why it matters?
 - Due to municipal integrations the system must enforce strict security standards.
 
@@ -77,21 +90,17 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 ***
 # Architectural Strategies
 
-### Scalability
-- Independent scaling of system services based on demand
-- Efficient data storage and indexing
-- Resource reuse
-
-### Performance
-- Modularisation of system 
-- Efficient containerization
-- Low-latency communication
-
 ### Usability
 - Visualization components should clearly present complex traffic data and simulation results.
 - Configuration workflows should guide users through intersection setup and optimization processes.
 - Help documentation and user guides should support users of varying technical expertise levels.
 - Responsiveness
+
+### Extensibility
+- Standardized API interfaces with comprehensive documentation
+- Plugin architecture with well-defined extension points
+- Protocol abstraction layers to support multiple communication standards
+- Environment-specific configuration management
 
 ### Maintainability
 - Each service should follow established coding standards and include unit and integration tests.
@@ -105,6 +114,16 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 - Circuit breaker patterns in communications to prevent cascading failures.
 - Real-time health monitoring and alerts. 
 - Backup and recovery strategies safeguard historical traffic and simulation data.
+
+### Scalability
+- Independent scaling of system services based on demand
+- Efficient data storage and indexing
+- Resource reuse
+
+### Performance
+- Modularisation of system 
+- Efficient containerization
+- Low-latency communication
 
 ### Security
 - TLS encryption
@@ -120,12 +139,12 @@ The system makes use of the following patterns:
 - Microservices
 - Layered Architecture
 - API-Gateway Pattern
-- Event-Driven Architecture      
 - Repository Pattern 
 
 ### Microservices
-- Enables independent scaling of system services based on demand, allowing traffic optimization components to scale separately from data processing services
+- Enables easy integration with real traffic departments as all that would be needed is to add another microservice for external system connectivity
 - Supports modularization of the system by breaking down complex traffic management functionality into smaller, focused services
+- Enables independent scaling of system services based on demand, allowing traffic optimization components to scale separately from data processing services
 - Provides redundancy and failover mechanisms through service isolation, preventing single points of failure
 - Facilitates resource reuse across different traffic management functions while maintaining service boundaries
 - Enables each service to follow established coding standards and include comprehensive testing independently
@@ -144,6 +163,7 @@ The system makes use of the following patterns:
 ```
 
 ### Layered Architecture
+- Supports extensibility by providing clear integration points at each layer for external traffic management systems
 - Enforces clear separation of concerns between presentation, business logic, and data layers for improved maintainability
 - Provides structured security boundaries where each layer can implement appropriate access controls and validation
 - Supports configuration management by isolating environment-specific settings within designated layers
@@ -151,20 +171,61 @@ The system makes use of the following patterns:
 - Facilitates comprehensive API documentation by organizing functionality into logical layer groupings
 
 #### How has it been integrated into Swift Signals?
+
+##### High-Level Layers
 ```md
-Presentation Layer:
-- frontend
-Access Layer:
-- api-gateway
-Service Layer:
-- user-service
-- intersection-service
-- simulation-service
-- optimization-service
+/SwiftSignals
+├── ...
+├── /frontend                   // Presentation Layer
+│                               ------------------------
+├── /api-gateway                //
+│   ├── ...                     // Access Layer
+│                               ------------------------
+├── /user-service               //
+│   ├── ...                     //
+│                               //
+├── /intersection-service       //
+│   ├── ...                     //
+│                               // Service Layer
+├── /simulation-service         //
+│   ├── ...                     //
+│                               //
+├── /optimisation-service       //
+│   ├── ...                     //
+├── ...                         //
+└──                             --------------------------
+```
+
+##### Low-Level Layers
+```md
+/SwiftSignals
+├── ...
+├── /user-service
+│   ├── /cmd
+│   ├── /internal
+│   │   ├── /handler    // Handler Layer
+│   │   ├── /service    // Service Layer
+│   │   ├── /db         // DB Layer
+│   │   └── ...
+│   └── ...
+│
+├── /intersection-service
+│   ├── /cmd
+│   ├── /internal
+│   │   ├── /handler    // Handler Layer
+│   │   ├── /service    // Service Layer
+│   │   ├── /db         // DB Layer
+│   │   └── ...
+│   └── ...
+├── ...
+└── 
 ```
 
 
+---
+
 ### API-Gateway Pattern
+- Enables extensibility by providing a centralized integration point for external traffic department systems and protocols
 - Implements centralized rate limiting and input validation to prevent system abuse and protect backend services
 - Provides single entry point for authentication and authorization, supporting role-based access control requirements
 - Enables circuit breaker patterns in communications to prevent cascading failures across the system
@@ -178,32 +239,19 @@ Service Layer:
 ├── /api-gateway
 │   ├── /cmd
 │   ├── /internal
-│   │   ├── /handler
-│   │   ├── /service
-│   │   ├── /client
-│   │   ├── /middleware
-│   │   ├── /util
-│   │   └── /model
-│   └── /swagger
+│   │   ├── ...
+│   │   ├── /middleware     // Common endpoint functionality
+│   │   ├── /util           // Uniform tools
+│   │   └── /model          // Convert to consistent types
+│   └── /swagger            // Consistent API documentation
 ├── ...
 └── 
 ```
 
-### Event-Driven Architecture
-- Achieves low-latency communication between services through asynchronous message processing
-- Supports efficient data processing by enabling real-time traffic data analysis and simulation triggering
-- Enables real-time health monitoring and alerts through event-based system status communication
-- Supports concurrent simulation runs without blocking other system operations
-
-#### How has it been integrated into Swift Signals?
-```md
-frontend → (HTTP) api-gateway ↔ (gRPC) user-service
-                              ↔ (gRPC) intersection-service
-                              ↔ (gRPC) simulation-service
-                              ↔ (gRPC) optimization-service
-```
+---
 
 ### Repository Pattern
+- Promotes extensibility by abstracting data access, making it easy to integrate with different traffic department databases and data sources
 - Provides efficient data storage and indexing strategies for user and traffic data
 - Enables backup and recovery strategies through standardized data access interfaces
 - Supports scalable database operations by abstracting data persistence complexity
@@ -217,22 +265,18 @@ frontend → (HTTP) api-gateway ↔ (gRPC) user-service
 ├── /user-service
 │   ├── /cmd
 │   ├── /internal
-│   │   ├── /handler
-│   │   ├── /service
-│   │   ├── /db
-│   │   ├── /util
-│   │   └── /model
-│   └── .mockery.yml
+│   │   ├── ...
+│   │   ├── /db         // Repository Pattern
+│   │   └── ...
+│   └── ...
 │
 ├── /intersection-service
 │   ├── /cmd
 │   ├── /internal
-│   │   ├── /handler
-│   │   ├── /service
-│   │   ├── /db
-│   │   ├── /util
-│   │   └── /model
-│   └── .mockery.yml
+│   │   ├── ...
+│   │   ├── /db         // Repository Pattern
+│   │   └── ...
+│   └── ...
 ├── ...
 └── 
 ```
