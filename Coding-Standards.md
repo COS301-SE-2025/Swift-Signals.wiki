@@ -37,7 +37,7 @@ ___
     - `loggercheck`
     - `testifylint`
 - Use **short variable names** for short-lived variables and receiver variables (i, j, ok) and **descriptive names** otherwise.
-- When **handling errors** use the predefined errors from our [custom package](shared/error/errors.go).
+- When **handling errors** use the predefined errors from our [custom package](https://github.com/COS301-SE-2025/Swift-Signals/blob/main/shared/error/errors.go).
 - **Package names** should be short and lowercase, with no underscores.
 - For **logging**, use the `log/slog` package in the standard library.
 ___
