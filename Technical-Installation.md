@@ -121,7 +121,7 @@ docker-compose up -d --build
 #### Visit the application
 
 Once the containers are running, visit the application at:
-- Development URL: [http://localhost:80](http://localhost:3000)
+- Development URL: [http://localhost:80](http://localhost:80)
 - API Documentation: [http://localhost:9090/docs](http://localhost:9090/docs)
 
 #### Verify installation
