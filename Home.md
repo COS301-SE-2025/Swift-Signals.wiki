@@ -9,8 +9,6 @@ The system enables the simulation and analysis of daily traffic patterns in cong
 This GitHub repository hosts the **source code**, **documentation**, and **usage guidelines** for the traffic simulation system. Whether you're a **traffic engineer**, **researcher**, or **developer**, this project provides a scalable and modular platform to support **traffic signal optimization** and **smart city planning**.
 
 ## Key Features
-- JSON-configurable traffic layouts
-- Simulation of different traffic patterns
 - Optimization algorithms for signal timing
 - REST API for integration
 - SUMO enabled simulations
