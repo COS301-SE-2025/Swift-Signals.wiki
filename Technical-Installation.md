@@ -1,7 +1,17 @@
 # Getting Started
 
 ## Introduction
-Swift Signals is a comprehensive traffic optimization system designed to analyze traffic patterns, simulate intersection performance, and optimize traffic light timing using artificial intelligence algorithms. This guide will walk you through the installation process for development and production environments across different operating systems.
+
+Swift Signals is a comprehensive traffic optimization system designed to analyze traffic patterns, simulate intersection performance, and optimize traffic light timing using artificial intelligence algorithms. 
+
+The system consists of multiple components that need to be installed and configured:
+- **Frontend Application**: React-based web interface for traffic monitoring and control
+- **Backend API-Gateway**: RESTful API service handling frontend and microservice communication
+- **Backend Microservices**: GRPC microservices handling traffic data processing and AI algorithms
+- **Databases**: Data storage for user management and traffic intersections, simulations, and optimization results
+- **Container Orchestration**: Docker-based deployment for consistent environments
+
+This guide will walk you through the installation process for development and production environments across different operating systems (Windows, macOS, and Linux).
 
 ## Prerequisites
 
@@ -39,7 +49,7 @@ Before installing Swift Signals, ensure you have the following software installe
 ### Clone the Swift Signals repository
 
 ```bash
-git clone https://github.com/COS301-SE-2025/Swift-Signals.git
+git clone https://github.com/your-organization/SwiftSignals.git
 cd SwiftSignals
 ```
 
@@ -111,9 +121,8 @@ docker-compose up -d --build
 #### Visit the application
 
 Once the containers are running, visit the application at:
-- Development URL: [http://localhost:80](http://localhost:80)
+- Development URL: [http://localhost:80](http://localhost:3000)
 - API Documentation: [http://localhost:9090/docs](http://localhost:9090/docs)
-- Visit our contracts documentation: [add link here]
 
 #### Verify installation
 
@@ -192,10 +201,6 @@ docker-compose ps
 docker-compose logs --tail=100
 ```
 
-Check application health:
-- Production URL: [https://your-domain.com](https://your-domain.com)
-- Health check: [https://your-domain.com/health](https://your-domain.com/health)
-
 ## Troubleshooting
 
 ### Common Issues
@@ -207,7 +212,7 @@ Check application health:
 netstat -ano | findstr :80
 
 # macOS/Linux
-lsof -i :80
+lsof -i :90
 ```
 
 **Permission issues (Linux):**
@@ -227,7 +232,6 @@ docker-compose up -d --build
 
 ## Next Steps
 
- <!-- TODO: Add correct links -->
 - Review the [User manual](docs/user-manual.md)
 - Check out the [api contracts](docs/contracts.md)
 - Read the [Coding Standards](docs/coding-standards.md)
