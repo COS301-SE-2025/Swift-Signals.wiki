@@ -152,12 +152,12 @@ The system makes use of the following patterns:
 #### How has it been integrated into Swift Signals?
 ```md
 /SwiftSignals
-├── /frontend
-├── /api-gateway
-├── /user-service
-├── /intersection-service
-├── /simulation-service
-├── /optimization-service
+├── frontend/
+├── api-gateway/
+├── user-service/
+├── intersection-service/
+├── simulation-service/
+├── optimization-service/
 ├── ...
 └── 
 ```
@@ -176,23 +176,17 @@ The system makes use of the following patterns:
 ```md
 /SwiftSignals
 ├── ...
-├── /frontend                   // Presentation Layer
+├── frontend/                   // Presentation Layer
 │                               ------------------------
-├── /api-gateway                //
-│   ├── ...                     // Access Layer
+├── api-gateway/                // Access Layer
 │                               ------------------------
-├── /user-service               //
-│   ├── ...                     //
+├── user-service/               //
 │                               //
-├── /intersection-service       //
-│   ├── ...                     //
+├── intersection-service/       //
 │                               // Service Layer
-├── /simulation-service         //
-│   ├── ...                     //
+├── simulation-service/         //
 │                               //
-├── /optimisation-service       //
-│   ├── ...                     //
-├── ...                         //
+├── optimisation-service/       //
 └──                             --------------------------
 ```
 
@@ -200,21 +194,21 @@ The system makes use of the following patterns:
 ```md
 /SwiftSignals
 ├── ...
-├── /user-service
-│   ├── /cmd
-│   ├── /internal
-│   │   ├── /handler    // Handler Layer
-│   │   ├── /service    // Service Layer
-│   │   ├── /db         // DB Layer
+├── user-service
+│   ├── cmd/
+│   ├── internal
+│   │   ├── handler/    // Handler Layer
+│   │   ├── service/    // Service Layer
+│   │   ├── db/         // DB Layer
 │   │   └── ...
 │   └── ...
 │
-├── /intersection-service
-│   ├── /cmd
-│   ├── /internal
-│   │   ├── /handler    // Handler Layer
-│   │   ├── /service    // Service Layer
-│   │   ├── /db         // DB Layer
+├── intersection-service
+│   ├── cmd/
+│   ├── internal
+│   │   ├── handler/    // Handler Layer
+│   │   ├── service/    // Service Layer
+│   │   ├── db/         // DB Layer
 │   │   └── ...
 │   └── ...
 ├── ...
@@ -236,14 +230,14 @@ The system makes use of the following patterns:
 ```md
 /SwiftSignals
 ├── ...
-├── /api-gateway
-│   ├── /cmd
-│   ├── /internal
+├── api-gateway
+│   ├── cmd/
+│   ├── internal
 │   │   ├── ...
-│   │   ├── /middleware     // Common endpoint functionality
-│   │   ├── /util           // Uniform tools
-│   │   └── /model          // Convert to consistent types
-│   └── /swagger            // Consistent API documentation
+│   │   ├── middleware/     // Common endpoint functionality
+│   │   ├── util/           // Uniform tools
+│   │   └── model/          // Convert to consistent types
+│   └── swagger/            // Consistent API documentation
 ├── ...
 └── 
 ```
@@ -262,19 +256,19 @@ The system makes use of the following patterns:
 ```md
 /SwiftSignals
 ├── ...
-├── /user-service
-│   ├── /cmd
-│   ├── /internal
+├── user-service
+│   ├── cmd/
+│   ├── internal
 │   │   ├── ...
-│   │   ├── /db         // Repository Pattern
+│   │   ├── db/         // Repository Pattern
 │   │   └── ...
 │   └── ...
 │
-├── /intersection-service
-│   ├── /cmd
-│   ├── /internal
+├── intersection-service
+│   ├── cmd/
+│   ├── internal
 │   │   ├── ...
-│   │   ├── /db         // Repository Pattern
+│   │   ├── db/         // Repository Pattern
 │   │   └── ...
 │   └── ...
 ├── ...
