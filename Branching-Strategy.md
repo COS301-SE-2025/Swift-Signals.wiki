@@ -41,6 +41,7 @@ Each microservice has its own permanent branch:
 - `optimisation-service`
 
 These branches allow teams to work independently on their respective domains.
+(Note: For git development workflow purposes frontend and api-gateway are treated in the same manner as the microservices)
 
 ---
 
@@ -64,7 +65,7 @@ These branches allow teams to work independently on their respective domains.
 ---
 
 ## Personalised Git-Aliases
-Visit [Git Aliases Documentation](scripts/README.md) to view installation steps and workflow information.
+Visit [Git Aliases Documentation](../blob/main/scripts/README.md) to view installation steps and workflow information.
 
 ### Feature Workflow:
 ```bash
