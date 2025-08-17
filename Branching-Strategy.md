@@ -33,13 +33,12 @@ We maintain the following long-lived branches:
 
 Each microservice has its own permanent branch:
 
-- `user-service`
-- `api-gateway`
-- `optimisation-service`
-- `simulation-service`
-- `controller-service`
-- `metric-service`
 - `frontend`
+- `api-gateway`
+- `user-service`
+- `intersection-service`
+- `simulation-service`
+- `optimisation-service`
 
 These branches allow teams to work independently on their respective domains.
 
@@ -48,24 +47,100 @@ These branches allow teams to work independently on their respective domains.
 ## Feature Branches
 
 - Developers create short-lived **feature branches** off of their respective microservice branches:
-  ```bash
-  git checkout -b feature/auth-endpoint user-service
-  ```
 - Once complete:
   - The feature is merged back into the respective microservice branch.
   - The feature branch is deleted.
 
 --- 
+## Hotfixes
+- A `hotfix` branch is created when urgent fixes are needed in production.
+- Typically, it branches off from `main`:
+- Apply the fix, then merge back into:
+- `main` 
+- `dev` (to keep environments in sync)
 
-## Merging Flow
-1. After merging a feature into a microservice branch:
-  - Pull the latest changes from `dev` into the microservice branch:
-  ```
-  git pull origin dev
-  ```
-  - Resolve any conflicts **within the microservice branch**.
-  - Push the updated microservice branch to `dev` via a pull request.
-2. From `dev` to `main`, a **release candidate** is created and promoted after successful testing.
+> Note: If the issue affects unreleased code, consider branching from `dev` instead.
+
+---
+
+## Personalised Git-Aliases
+Visit [Git Aliases Documentation](scripts/README.md) to view installation steps and workflow information.
+
+### Feature Workflow:
+```bash
+# 1. Start new feature
+git new-feature '<microservice-name>' '<feature-name>'
+
+# 2. Make your changes and commits
+git add .
+git commit -m "Meaningful message"
+
+# 3. Sync with parent branch to get latest changes
+git feature-sync '<microservice>' '<feature-name>'
+
+# 4. Make more changes and commits
+git add .
+git commit -m "Meaningful message"
+
+# 5. Sync with parent branch before PR
+git prepare-feature-pr '<microservice-name>' '<feature-name>'
+
+# 6. Open PR on GitHub: 
+feature/'<microservice-name>'/'<feature-name>' → '<microservice-name>'
+
+# 7. After PR is merged, cleanup
+git delete-feature '<microservice-name>' '<feature-name>'
+```
+
+--- 
+
+### Microservice Integration with Dev Workflow
+```bash
+# 1. Update microservice branch with latest dev
+git microservice-sync-dev '<microservice>'
+
+# 2. Prepare microservice branch for PR with dev
+git prepare-microservice-pr '<microservice-name>'
+
+# 2. Open PR on GitHub: 
+'<microservice-name>' → dev
+
+# 3. After PR is merged, pull latest dev
+git switch dev
+git pull origin dev
+```
+
+---
+
+### Hotfix Workflow
+```bash
+# 1. Create hotfix
+git new-hotfix '<hotfix-name>'
+
+# 2. Make fix and commit
+git add .
+git commit -m "Meaningful message"
+
+# 3. Sync with main to get latest changes
+git hotfix-sync '<hotfix-name>'
+
+# 4. Make more changes and commits
+git add .
+git commit -m "Meaningful message"
+
+# 5. Sync with main before PR
+git prepare-hotfix-pr '<hotfix-name>'
+
+# 4. Open PR on GitHub: 
+hotfix/'<hotfix-name>' → main
+
+# 5. After merge, cleanup and sync dev
+git delete-hotfix '<hotfix-name>'
+git checkout dev
+git pull origin dev
+git merge origin/main  # Sync hotfix to dev
+git push origin dev
+```
 
 ---
 
@@ -90,19 +165,6 @@ These branches allow teams to work independently on their respective domains.
 
 ---
 
-## Hotfixes
-- A `hotfix` branch is created when urgent fixes are needed in production.
-- Typically, it branches off from `main`:
-  ```
-  git checkout -b hotfix/fix-name main
-  ```
-- Apply the fix, then merge back into:
-  - `main` 
-  - `dev` (to keep environments in sync)
-
-> Note: If the issue affects unreleased code, consider branching from `dev` instead.
-
----
 
 ## Example of Git Branching Strategy Diagram
 
