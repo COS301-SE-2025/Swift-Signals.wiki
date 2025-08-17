@@ -59,7 +59,7 @@ The system is a comprehensive traffic optimization system designed to analyze tr
 - The optimization component of the system must accommodate training and inference workloads that increase with system adoption.
 
 #### Key Expectations:
-- The service should be able to handle 10,000 traffic officer requests per second 
+- The service should be able to handle 10,000 traffic officer requests per second which is close to double the number of traffic officers
 
 ***
 
