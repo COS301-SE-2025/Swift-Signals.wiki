@@ -229,10 +229,9 @@ docker system prune -a
 docker-compose down --volumes
 docker-compose up -d --build
 ```
-
 ## Next Steps
+- Review the [User Manual](User-Manual)
+- Check out the [Service Contracts](Service-Contracts)
+- Read the[Coding Standards](Coding-Standards) 
+- Read the [Branching Strategy](Branching-Strategy)
 
-- Review the [User manual](docs/user-manual.md)
-- Check out the [api contracts](docs/contracts.md)
-- Read the [Coding Standards](docs/coding-standards.md)
-- Read the [Branching Strategy](docs/branching-strategy.md)
