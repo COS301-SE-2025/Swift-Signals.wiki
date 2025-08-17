@@ -29,7 +29,7 @@ We maintain the following long-lived branches:
 - This is the **integration branch**.
 - Used to test the system as a whole before promoting changes to `main`.
 
-### Microservice Branches
+### `Microservice Branches`
 
 Each microservice has its own permanent branch:
 
@@ -53,7 +53,7 @@ These branches allow teams to work independently on their respective domains.
   - The feature branch is deleted.
 
 --- 
-## Hotfixes
+## Hotfix Branches
 - A `hotfix` branch is created when urgent fixes are needed in production.
 - Typically, it branches off from `main`:
 - Apply the fix, then merge back into:
