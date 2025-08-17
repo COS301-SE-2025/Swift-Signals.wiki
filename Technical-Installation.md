@@ -232,6 +232,6 @@ docker-compose up -d --build
 ## Next Steps
 - Review the [User Manual](User-Manual)
 - Check out the [Service Contracts](Service-Contracts)
-- Read the[Coding Standards](Coding-Standards) 
+- Read the [Coding Standards](Coding-Standards) 
 - Read the [Branching Strategy](Branching-Strategy)
 
