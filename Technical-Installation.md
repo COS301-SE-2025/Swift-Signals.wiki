@@ -212,7 +212,7 @@ docker-compose logs --tail=100
 netstat -ano | findstr :80
 
 # macOS/Linux
-lsof -i :90
+lsof -i :80
 ```
 
 **Permission issues (Linux):**
