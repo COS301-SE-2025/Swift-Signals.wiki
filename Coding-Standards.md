@@ -26,7 +26,7 @@ Maintaining clean, consistent, and reliable code across all services is critical
 # Frontend (React + TypeScript)
 
 ### Code Style
-- Follow **Airbnb Style Guide** for React with TypeScript.
+- Follow [Airbnb Style Guide](https://airbnb.io/javascript/react/) for React with TypeScript.
 - Enforce via **ESLint**, **Prettier**, and **Husky** pre-commit hooks.
 
 ### Key Conventions
@@ -57,19 +57,19 @@ const UserCard: React.FC<UserCardProps> = ({ name, age }) => (
 # API Gateways (Go + gRPC)
 
 ### Code Style
-- Follow **Effective Go** guidelines.
+- Follow [Effective Go](https://go.dev/doc/effective_go) guidelines.
 - Use `golangci-lint` for linting.
 - Protobufs version-locked via `.proto` files with clear versioning (`v1`, `v2`).
 
 ### Key Conventions
 
-| Aspect            | Standard                                  |
-|------------------|-------------------------------------------|
-| Project Layout   | Follow [Go Project Layout](https://github.com/golang-standards/project-layout) |
-| Error Handling   | Explicit error checks, wrap errors with context |
-| gRPC Practices   | Avoid large payloads; version services with care |
-| Dependency Mgmt  | Use Go Modules (`go.mod`) with version pinning |
-| Testing          | **Go Test**, table-driven tests, use mocking for dependencies |
+| Aspect                 | Standard                                  |
+|------------------------|-------------------------------------------|
+| Project Layout         | Follow [Go Project Layout](https://github.com/golang-standards/project-layout) |
+| Error Handling         | Explicit error checks using custom errors. See [Custom Error Handling](wiki/Service-Contracts) |
+| gRPC Practices         | Avoid large payloads; version services with care |
+| Dependency Management  | Use Go Modules (`go.mod`) with version pinning |
+| Testing                | **Go Test**, table-driven tests, use mocking for dependencies |
 
 ### Example
 
