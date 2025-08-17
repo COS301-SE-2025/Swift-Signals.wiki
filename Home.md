@@ -16,8 +16,8 @@ This GitHub repository hosts the **source code**, **documentation**, and **usage
 - SUMO enabled simulations
 
 ## Quick Links
-- [Getting Started](Getting-Started)
+- [Getting Started](Technical-Installation)
 - [Functional Requirements](Functional-Requirements)
 - [Non-functional Requirements](Non-functional-Requirements)
 - [Coding Standards](Coding-Standards)
-- [Technology Requirements](Technology-Requirements)
+- [Branching Strategy](Branching-Strategy)
