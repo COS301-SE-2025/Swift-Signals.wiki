@@ -49,7 +49,7 @@ Before installing Swift Signals, ensure you have the following software installe
 ### Clone the Swift Signals repository
 
 ```bash
-git clone https://github.com/your-organization/SwiftSignals.git
+git clone https://github.com/COS301-SE-2025/Swift-Signals.git
 cd SwiftSignals
 ```
 
