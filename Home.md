@@ -17,7 +17,7 @@ This GitHub repository hosts the **source code**, **documentation**, and **usage
 
 ## Quick Links
 - [Getting Started](Technical-Installation)
+- [User Manual](User-Manual)
 - [Functional Requirements](Functional-Requirements)
 - [Non-functional Requirements](Non-functional-Requirements)
-- [Coding Standards](Coding-Standards)
-- [Branching Strategy](Branching-Strategy)
+
