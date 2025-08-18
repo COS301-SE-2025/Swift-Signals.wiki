@@ -137,25 +137,28 @@ The only public-facing service. Handles REST requests from the frontend, transla
 ### Authentication
 Required for all endpoints (except signup/login): **JWT Bearer token**
 
-### REST Inputs
-| Endpoint | Method | Input Fields | Description |
-| :------- | :----: | :----------- | :---------- |
-| `/auth/signup` | POST | `name`, `surname`, `email`, `password` | Registers a new user |
-| `/auth/login`  | POST | `email`, `password` | Logs in and returns JWT |
-| `/simulations` | GET  | (JWT in headers) | Get all simulations for logged-in user |
-| `/simulations/{id}` | GET | (ID in URL) | Get simulation with specified ID |
-| `/simulations` | POST | `intersectionType`,<br>`coordinates`,<br>`lightTiming`,`trafficFlow` | Create a new simulation |
-| `/simulations/{id}/optimise` | POST | (ID in URL) | Starts optimisation for simulation |
-
-### REST Outputs
-| Endpoint | Method | Response Fields | Description |
-| :------- | :----: | :----------- | :---------- |
-| `/auth/signup` | POST | `userID`, `token` | User ID and JWT |
-| `/auth/login`  | POST | `token` | JWT |
-| `/simulations` | GET  | `[simulationID, name, ...]` | List of simulations |
-| `/simulations/{id}` | GET | `simulationID`, `name`, `...` | Simulation info |
-| `/simulations` | POST | `simulationID` | Created simulation's ID |
-| `/simulations/{id}/optimise` | POST | `optimisationID`, `status` | Optimisation status |
+### REST Endpoints
+| Endpoint                     | Method | Description                                           | Input (Request Body)            | Output (Response)                |
+|------------------------------|--------|-------------------------------------------------------|---------------------------------|----------------------------------|
+| /admin/users                 | GET    | Retrieves a paginated list of all users.              | N/A                             | model.User array                 |
+| /admin/users/{id}            | GET    | Retrieves a user by their ID.                         | N/A                             | model.User                       |
+| /admin/users/{id}            | PATCH  | Updates a user's details by their ID.                 | model.UpdateUserRequest         | model.User                       |
+| /admin/users/{id}            | DELETE | Deletes a user by their ID.                           | N/A                             | No Content (204)                 |
+| /intersections               | GET    | Retrieves all intersections associated with the user. | N/A                             | model.Intersections              |
+| /intersections               | POST   | Creates a new intersection.                           | model.CreateIntersectionRequest | model.CreateIntersectionResponse |
+| /intersections/{id}          | GET    | Retrieves a single intersection by its ID.            | N/A                             | model.Intersection               |
+| /intersections/{id}          | PATCH  | Partially updates an existing intersection.           | model.UpdateIntersectionRequest | model.Intersection               |
+| /intersections/{id}          | DELETE | Deletes an intersection by its ID.                    | N/A                             | No Content (204)                 |
+| /intersections/{id}/optimise | GET    | Generates and returns optimized simulation data.      | N/A                             | model.SimulationResponse         |
+| /intersections/{id}/optimise | POST   | Runs an optimization for an intersection.             | N/A                             | model.OptimisationResponse       |
+| /intersections/{id}/simulate | GET    | Generates and returns simulation data.                | N/A                             | model.SimulationResponse         |
+| /login                       | POST   | Authenticates a user and returns a token.             | model.LoginRequest              | model.LoginResponse              |
+| /logout                      | POST   | Invalidates the user's session or token.              | N/A                             | model.LogoutResponse             |
+| /me                          | GET    | Retrieves the profile of the authenticated user.      | N/A                             | model.User                       |
+| /me                          | PATCH  | Updates the profile of the authenticated user.        | model.UpdateUserRequest         | model.User                       |
+| /me                          | DELETE | Deletes the profile of the authenticated user.        | N/A                             | No Content (204)                 |
+| /register                    | POST   | Registers a new user.                                 | model.RegisterRequest           | model.RegisterResponse           |
+| /reset-password              | POST   | Resets a user's password.                             | model.ResetPasswordRequest      | model.ResetPasswordResponse      |
 
 ### Testing
 ```md
