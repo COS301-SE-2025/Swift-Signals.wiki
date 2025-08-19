@@ -1,5 +1,5 @@
 # Quality Requirements
-Swift Signals is designed to meet stringent quality standards, ensuring the platform remains scalable, performant, maintainable, reliable, secure, and easy to use in real-world traffic management scenarios.
+Swift Signals is designed to meet stringent quality standards, ensuring the platform remains extensible, maintainable, reliable, secure, and easy to use in real-world traffic management scenarios.
 The system is a comprehensive traffic optimization system designed to analyze traffic patterns, simulate intersection performance, and optimize traffic light timing using artificial intelligence algorithms. 
 ***
 
