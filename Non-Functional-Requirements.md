@@ -277,4 +277,5 @@ The system makes use of the following patterns:
 
 # Architectural Diagram
 
-Coming soon...
+
+<img width="945" height="923" alt="Architecture_Diagram_SS" src="https://github.com/user-attachments/assets/3c050729-9007-4133-b674-c027d2cb0058" />
