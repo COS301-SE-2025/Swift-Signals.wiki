@@ -1,6 +1,6 @@
 # Traffic Simulation System Domain Model
 
-![SRS drawio](https://github.com/user-attachments/assets/d14e8f5e-74d6-4096-b464-c973771d575a)
+<img width="1444" height="747" alt="Screenshot 2025-08-19 174056" src="https://github.com/user-attachments/assets/7d5a36ee-066e-4bc3-9d9a-3dd2586482c4" />
 
 This domain model represents our vision for a comprehensive and optimized **traffic simulation system**, centering around the `Simulation` entity which integrates traffic parameters, optimization settings, and results data.
 
