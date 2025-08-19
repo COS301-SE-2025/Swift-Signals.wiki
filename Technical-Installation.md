@@ -111,13 +111,6 @@ gedit .env  # for GUI editor
 docker-compose up -d --build
 ```
 
-#### Build using Kubernetes
-
-```bash
-# Coming soon...
-# Kubernetes deployment manifests will be available in future releases
-```
-
 #### Visit the application
 
 Once the containers are running, visit the application at:
@@ -182,14 +175,6 @@ cp .env.Example .env
 
 ```bash
 docker-compose up -d --build
-```
-
-#### Build using Kubernetes
-
-```bash
-# Coming soon...
-# Production-ready Kubernetes deployment with Helm charts
-# will be available in future releases
 ```
 
 #### Production verification
