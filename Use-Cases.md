@@ -25,157 +25,578 @@ Characteristics:
 ---
 # Use Cases
 
-## Authentication & Account Management
+## UC-001: User Authentication and Account Management
 
-All users should be able to:
+---
 
-- Register, log in, and log out of their accounts
-- Reset forgotten passwords
-- Delete their accounts if desired
+<img width="2424" height="1106" alt="User Authentication   Management" src="https://github.com/user-attachments/assets/d8f1fa0c-9297-4dfa-936e-c7b55516ad0f" />
 
-## Create a New Simulation
+---
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/b37dd0ec-9e4f-4f87-9acd-5636ea395c98" alt="Use case for creating a simulation" width="500"/>
-</p>
+### UC-001.1: User Registration
+**Actor:** New user  
+**Preconditions:** User has valid email address  
 
-### Description
-Allows a user to create a new traffic simulation for a single intersection. The user provides basic attributes and then manually configures the simulation's parameters.
+**Main Success Scenario:**
+1. User navigates to sign-up page  
+2. System displays registration form with traffic light indicator  
+3. User enters username (3-32 characters)  
+4. User enters valid email address  
+5. User enters password  
+6. System validates all inputs in real-time  
+7. User submits form  
+8. System creates account and redirects to login page  
 
-### Trigger
-The user clicks the "New Simulation" button on the Simulations Page.
+**Extensions:**
+- **E1:** Username already exists → System displays error  
+- **E2:** Invalid email format → System shows format requirements  
+- **E3:** Weak password → System enforces strength requirements  
 
-### Preconditions
-The user must be authenticated and logged into the system.
+**Postconditions:** New user account created  
 
-### Postconditions
-- On Success: A new simulation entity is created, configured, and saved in the system, associated with the user's account. The user is redirected to the "Run Simulation" page for the newly created simulation.
-- On Failure: The system displays an error message, and no simulation is created. The user remains on the creation screen.
+---
 
-### Main Success Scenario (Manual Configuration)
-1. The User clicks the "New Simulation" button.
-2. The System presents a form to define the simulation's attributes.
-3. The User enters a unique Name for the simulation.
-4. The User specifies the Location (e.g., by selecting on a map or typing an address) and provides the Intersection Names for the intersection.
-5. The System displays input fields for variable parameters.
-6. The User enters values for Traffic probabilities for each road and Traffic light timing durations.
-7. The User confirms the creation.
-8. The System validates all provided information.
-9. The System saves the new simulation.
-10. The System redirects the user to the "Simulation Results Page" page for this new simulation.
+### UC-001.2: User Login
+**Actor:** Registered user  
+**Preconditions:** User has valid account credentials  
 
-### Extensions (Alternative Flows)
-### 8a. Validation Fails:
-1. If the System determines that any input is invalid (e.g., name is not unique, probabilities are not valid), it displays a specific error message next to the field(s) in question.
-2. The use case pauses, and the user is allowed to correct the invalid data and re-submit.
+**Main Success Scenario:**
+1. User navigates to login page  
+2. System displays login form with interactive traffic light  
+3. User enters email → Red and Yellow lights activate  
+4. User enters password → Green light activates  
+5. User submits form  
+6. System validates credentials  
+7. System generates JWT authentication token  
+8. System redirects user to dashboard  
 
-## Run a Simulation
+**Extensions:**
+- **E1:** Invalid credentials → System displays error  
+- **E2:** Authentication fails → System shows retry option  
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/155af34a-e79e-473b-9f37-df1750ccca0a" alt="Use case for running a simulation" width="500"/>
-</p>
+**Postconditions:** User authenticated, session established  
 
-### Description
-Allows a user to execute a saved simulation, review the results, and optionally run an optimization to find better traffic flow parameters.
+---
 
-### Trigger
-The user navigates to the Simulation Results page for a specific, saved simulation.
+### UC-001.3: Password Recovery
+**Actor:** User with forgotten password  
+**Preconditions:** User has registered email address  
 
-### Preconditions
-A simulation must have been successfully created and saved in the system.
+**Main Success Scenario:**
+1. User clicks "Forgot Password?" link  
+2. System displays password recovery modal  
+3. User enters registered email address  
+4. System sends reset email  
+5. User clicks link in email  
+6. System displays password reset form  
+7. User enters new password  
+8. System updates password  
 
-### Postconditions
-- On Success: The simulation is executed, and performance results (e.g., average wait time, vehicle throughput) are displayed as metrics and visualizations. The results of the run are saved.
+**Postconditions:** Password updated, user can login  
 
-### Main Success Scenario (Run Simulation)
-1. The User selects a saved simulation from their dashboard.
-2. The System displays the "Run Simulation" page, showing the simulation's current parameters and any previous results.
-3. The User reviews the parameters and, if needed, adjusts them for this specific run.
-4. The User clicks the "Run" button.
-5. The System executes the simulation model using the current set of parameters.
-6. Once complete, the System updates the page to display the new results in charts and statistical readouts.
-7. The System saves the results of this run.
+---
 
-### Extensions (Alternative Flows)
-#### 4a. Run Optimization:
-1. At step 4, the user clicks the "Optimize" button instead of "Run".
-2. The System runs an optimization algorithm on the base parameters.
-3. The System displays a new, "Optimized" set of parameters alongside the original ones.
-4. The user can now click "Run" on either the original or the optimized parameter set to execute the simulation (resuming at step 5 of the Main Success Scenario).
+## UC-002: Intersection Management
 
-## View and Manage Simulations
+---
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/34e5b0c2-fe8c-4f5c-a9fc-3bee5465e410" alt="Use case for creating a simulation" width="500"/>
-</p>
+<img width="2023" height="1770" alt="Intersection Management" src="https://github.com/user-attachments/assets/adf8477c-4218-433b-a541-28c874b87baa" />
 
-### Description
-Allows the user to view a list of all their saved simulations, filter the list to find specific ones, and delete simulations that are no longer needed.
+---
 
-### Trigger
-The user navigates to the "Simulations" Page.
+### UC-002.1: Create New Intersection
+**Actor:** Authenticated user  
+**Preconditions:** User has valid authentication token  
 
-### Preconditions
-The user must be authenticated and logged in.
+**Main Success Scenario:**
+1. User navigates to Intersections page  
+2. User clicks "Add Intersection" button  
+3. System displays creation modal with three sections:  
 
-### Postconditions
-The user has viewed their list of simulations or a simulation has been permanently removed from the system.
+**General Information:**
+- Intersection name input (required, unique)  
+- Traffic density selection (Low/Medium/High radio buttons)  
 
-### Main Success Scenario (View a Simulation)
-1. The User navigates to the simulations dashboard.
-2. The System retrieves and displays a list of all simulations associated with the user's account, showing key details like Name, Location, and Status.
-3. The User clicks on a the "view button" of a simulation in the list.
-4. The System redirects the user to the "Simulation Results" page (Run a Simulation Use Case) for the selected simulation.
+**Location Details:**
+- Address/Cross streets input (required)  
+- City selection (defaults to Pretoria)  
+- Province selection (defaults to Gauteng)  
 
-### Extensions (Alternative Flow)
-#### 2a. Filter Simulation List:
-1. At step 2, the user interacts with filter controls (a drop down for intersections).
-2. The user selects a filter criterion.
-3. The System refreshes the list to show only the simulations that match the criterion. The use case continues.
+**Simulation Parameters:**
+- Intersection type dropdown (Traffic Light)  
+- Green light duration (seconds, 1–300 range)  
+- Yellow light duration (seconds, 1–60 range)  
+- Red light duration (seconds, 1–300 range)  
+- Vehicle speed (km/h, 1–120 range)  
+- Random seed (auto-generated, editable)  
 
-#### 3a. Delete a Simulation:
+4. User configures all parameters  
+5. System validates input ranges and required fields  
+6. User clicks "Create Intersection"  
+7. System sends POST request to `/intersections` endpoint  
+8. System creates intersection in database  
+9. System refreshes intersections list  
 
-At step 3, the user clicks the "Delete" icon next to a simulation in the list.
-1. The System presents a confirmation dialog (e.g., "Are you sure you want to delete this simulation?").
-2. The User confirms the deletion.
-3. The System permanently removes the simulation and its associated data from the database.
-4. The System refreshes the simulation list to reflect the removal.
+**Extensions:**
+- **E1:** Validation failure → System highlights invalid fields  
+- **E2:** Name conflict → System shows error message  
 
-## Creating Simulations
+**Postconditions:** New intersection created  
 
-Users can create a simulation of a single traffic intersection. When creating a simulation, users will:
+---
 
-- Add attributes like **name**, **location**, and **road names**
-- Configure the simulation in one of two ways:
+### UC-002.2: Edit Existing Intersection
+**Actor:** Authenticated user (owner or admin)  
+**Preconditions:** Intersection exists, and user has edit permissions  
 
-### Manual Configuration (for hobbyists / all users)
+**Main Success Scenario:**
+1. User clicks "Edit" button on intersection card  
+2. System fetches current intersection data  
+3. System populates edit modal with existing values  
+4. User modifies desired parameters  
+5. System validates changes  
+6. User clicks "Update Intersection"  
+7. System sends PATCH request to update intersection  
+8. System refreshes intersections list  
 
-- Choose variable parameters like:
-  - Traffic probabilities for each road
-  - Traffic light timing durations
+**Postconditions:** Intersection updated  
 
-### Data-Driven Configuration (for traffic departments)
+---
 
-- Upload **time-series traffic data**
-- The system parses and uses this data to configure the simulation automatically
+### UC-002.3: Delete Intersection
+**Actor:** Authenticated user (owner or admin)  
+**Preconditions:** Intersection exists and user has delete permissions  
 
+**Main Success Scenario:**
+1. User clicks "Delete" button on intersection card  
+2. System displays confirmation modal  
+3. System shows warning about permanent deletion  
+4. User confirms deletion  
+5. System sends DELETE request  
+6. System removes intersection from database  
+7. System refreshes intersections list  
 
-## Simulation Insights
+**Postconditions:** Intersection permanently removed  
 
-After creating a simulation, users can:
+---
 
-- View detailed metrics and statistics
-- Analyze road-specific performance
-- Save and revisit simulations at any time
+### UC-002.4: Search and Filter Intersections
+**Actor:** Authenticated user  
+**Preconditions:** User has access to intersections list  
 
+**Main Success Scenario:**
+1. User accesses search bar on Intersections page  
+2. User types search query (name)  
+3. System implements real-time search with 500ms debounce  
+4. System filters intersections based on query:  
+   - **Name search:** Case-insensitive partial match  
+   - **ID search:** Exact numeric match  
+5. System displays filtered results in real-time  
 
-## Optimization Feature
+**Extensions:**
+- **E1:** No results found → System displays "No intersections found"  
 
-Users can improve the performance of any existing simulation with a single click:
+**Postconditions:** User views filtered intersection list  
 
-- A **machine learning algorithm** will automatically analyze the simulation and generate **optimized traffic light timings**
-- The optimized configuration is saved and linked to the original simulation
-- Users are shown a **side-by-side comparison** of the original and optimized timings and metrics
+---
+
+## UC-003: Traffic Simulation Execution
+
+---
+
+<img width="1997" height="1133" alt="Traffic Simulation Execution" src="https://github.com/user-attachments/assets/ee5ea309-7c58-4840-921f-5838b81d3f1b" />
+
+---
+
+### UC-003.1: Run Basic Simulation
+**Actor:** Authenticated user with configured intersection  
+**Preconditions:** Intersection exists with valid parameters  
+
+**Main Success Scenario:**
+1. User clicks "Simulate" button on intersection card  
+2. System navigates to Simulation Results page  
+3. System passes intersection data via React Router state  
+4. System displays simulation interface with:  
+   - Intersection details header  
+   - Simulation visualization charts  
+   - Run and Optimize buttons  
+5. User clicks "Run" button  
+6. System displays loading animation  
+7. System executes simulation via backend API  
+8. System displays results with performance metrics  
+
+**Postconditions:** Simulation results displayed  
+
+---
+
+### UC-003.2: Execute Optimization
+**Actor:** Authenticated user with simulation results  
+**Preconditions:** Basic simulation has been executed  
+
+**Main Success Scenario:**
+1. User clicks "Optimize" button  
+2. System displays optimization loading state  
+3. System runs optimization algorithm via `/intersections/{id}/optimise` endpoint  
+4. System displays optimized parameters alongside original  
+5. System updates intersection status to "optimised"  
+6. User can compare original vs. optimized configurations  
+7. System displays side-by-side performance comparison  
+
+**Extensions:**
+- **E1:** No improvement found → System indicates current parameters are optimal  
+
+**Postconditions:** Optimized parameters generated  
+
+---
+
+### UC-003.3: Real-time Parameter Adjustment
+**Actor:** Authenticated user during simulation  
+**Preconditions:** Simulation interface is active  
+
+**Main Success Scenario:**
+1. User modifies speed or density parameters  
+2. System updates input fields in real-time  
+3. System validates parameter ranges (0–100)  
+4. System provides immediate visual feedback  
+5. User can adjust parameters multiple times  
+6. System enables "Run" button for new simulation  
+
+**Postconditions:** Parameters updated, ready for new simulation  
+
+---
+
+## UC-004: Results Analysis and Visualization
+
+---
+
+<img width="1349" height="1995" alt="Results Analysis" src="https://github.com/user-attachments/assets/a8fb9a44-1c92-4591-b67a-007946cb2a47" />
+
+---
+
+### UC-004.1: Performance Metrics Display
+**Actor:** Authenticated user with simulation results  
+**Preconditions:** Simulation has been executed successfully  
+
+**Main Success Scenario:**
+1. System displays performance dashboard with:  
+
+**Primary Metrics:**
+- Average speed (km/h)  
+- Average travel time (seconds)  
+- Average waiting time (seconds)  
+- Total vehicles processed  
+- Total travel time  
+
+**Secondary Metrics:**
+- Maximum and minimum speeds  
+- Vehicle count over time  
+- Distance travelled per vehicle  
+
+2. System presents metrics in multiple formats  
+3. User can drill down into specific metrics  
+
+**Postconditions:** Performance analysis available  
+
+---
+
+### UC-004.2: Interactive Chart Visualization
+**Actor:** Authenticated user viewing simulation results  
+**Preconditions:** Simulation data is available  
+
+**Main Success Scenario:**
+1. System renders multiple chart types using Chart.js:  
+
+**Bar Charts:**
+- Speed and density parameters  
+- Original vs. optimized comparisons  
+
+**Line Charts:**
+- Vehicle count over time  
+- Average speed trends  
+
+**Histograms:**
+- Speed distribution  
+- Wait time distribution  
+
+2. Charts feature interactive elements:  
+- Hover tooltips  
+- Click to expand to full-screen modal  
+- Responsive design  
+
+**Postconditions:** Interactive visualizations available  
+
+---
+
+## UC-005: Dashboard and Analytics
+
+---
+
+<img width="1759" height="2091" alt="Dashboard   Analytics" src="https://github.com/user-attachments/assets/f089f988-d4fc-4327-9558-87f0817bbcae" />
+
+---
+
+### UC-005.1: Overview Dashboard Display
+**Actor:** Authenticated user accessing main dashboard  
+**Preconditions:** User has valid authentication  
+
+**Main Success Scenario:**
+1. System displays dashboard with:  
+
+**Summary Cards:**
+- Total Intersections count  
+- Active Simulations count  
+- Optimization Runs count  
+
+**Quick Action Buttons:**
+- New Intersection  
+- Run Simulation  
+- View Map  
+
+**Recent Simulations Table:**
+- #, Intersection, Status, Actions columns  
+- Color-coded status badges  
+- View Details buttons  
+
+**Traffic Density Chart:**
+- Traffic-Density-based line chart (Low to High)  
+- Gradient fill with smooth lines  
+
+**Recent Intersections Section:**
+- Ranked by last use  
+- View All button  
+
+2. System loads data from API endpoints  
+3. System provides loading states  
+
+**Postconditions:** Dashboard displayed with data  
+
+---
+
+### UC-005.2: Interactive Map Visualization
+**Actor:** Authenticated user viewing map dashboard  
+**Preconditions:** User has intersections with geographic data  
+
+**Main Success Scenario:**
+1. User clicks "View Map" button  
+2. System opens map modal with Leaflet map  
+3. System loads intersection data from API  
+4. System displays intersections on map with markers  
+5. User can interact with map (pan, zoom)  
+6. System provides map controls  
+
+**Postconditions:** Interactive map displayed  
+
+---
+
+## UC-006: User Management
+
+---
+
+<img width="1852" height="1010" alt="User Management" src="https://github.com/user-attachments/assets/27030ba4-4541-4fce-8cce-eed90c3aeba7" />
+
+---
+
+### UC-006.1: User Role Management
+**Actor:** System administrator  
+**Preconditions:** User has admin privileges  
+
+**Main Success Scenario:**
+1. Admin accesses Users page  
+2. System displays user management interface:  
+
+**User Table:**
+- ID, Name, Email, Role, Last Login columns  
+- Pagination (9 rows per page, responsive to 7 on smaller screens)  
+- Edit and Delete action buttons  
+
+**Role Definitions:**
+- Admin: Full system access  
+- Engineer: Simulation capabilities  
+- Viewer: Read-only access  
+
+3. Admin can modify user roles via edit interface  
+4. System enforces role-based access control  
+
+**Postconditions:** User roles managed  
+
+---
+
+### UC-006.2: User Account Administration
+**Actor:** System administrator or user (self-management)  
+**Preconditions:** User has appropriate permissions  
+
+**Main Success Scenario:**
+1. User accesses account management  
+2. System displays profile information and security settings  
+3. User can modify account details via edit modal  
+4. System validates all changes  
+5. System logs all account modifications  
+
+**Postconditions:** Account updated  
+
+---
+
+## UC-007: Geographic Integration
+
+---
+
+<img width="1675" height="1382" alt="Geographic Integration" src="https://github.com/user-attachments/assets/1b630aa9-0fcf-45e4-a15b-6addddf33c07" />
+
+---
+
+### UC-007.1: Map-Based Intersection Selection
+**Actor:** Authenticated user creating simulations  
+**Preconditions:** User has internet connection for map services  
+
+**Main Success Scenario:**
+1. User accesses Map tab in simulation creation  
+2. System loads OpenStreetMap tiles via Leaflet  
+3. System displays interactive map with controls  
+4. User clicks on map at desired location  
+5. System processes click coordinates  
+6. System calls Overpass API to find nearest intersection  
+7. System snaps to nearest valid intersection  
+8. System displays intersection details  
+9. System adds intersection to selected list  
+
+**Extensions:**
+- **E1:** No intersection found → System uses exact coordinates  
+- **E2:** API timeout → System shows retry option  
+
+**Postconditions:** Geographic locations captured  
+
+---
+
+### UC-007.2: Street Search and Intersection Finding
+**Actor:** Authenticated user searching for locations  
+**Preconditions:** User has internet connection  
+
+**Main Success Scenario:**
+1. User accesses Search tab in simulation creation  
+2. User enters location search query  
+3. System calls Nominatim API for geocoding  
+4. System displays search results with addresses  
+5. System processes results to find intersections  
+6. System calls Overpass API for detailed intersection data  
+7. System displays found intersections  
+8. User can select intersections from results  
+
+**Postconditions:** Intersections found and available for selection  
+
+---
+
+## UC-008: Help and Support Features
+
+---
+
+<img width="1035" height="556" alt="image" src="https://github.com/user-attachments/assets/1f35dc9f-dc13-436a-a96b-22a7c7af1124" />
+
+---
+
+### UC-008.1: Manage Help Menu
+**Actor:** Authenticated user  
+**Preconditions:** User is viewing any page within the Swift Signals application  
+
+**Main Success Scenario:**
+1. User clicks the "HELP" button on the side of the screen  
+2. System slides the Help Menu into view  
+3. User clicks the "X" button inside the Help Menu  
+4. System hides the Help Menu by sliding it out of view  
+
+**Postconditions:**
+- On success: The visibility of the Help Menu is toggled (opened or closed)  
+
+---
+
+### UC-008.2: Use Swift Chat
+**Actor:** Authenticated user  
+**Preconditions:** User must be logged in and Help Menu is open  
+
+**Main Success Scenario:**
+1. User clicks the "Swift Chat" tab  
+2. System sends a "WELCOME" event to the backend and displays a welcome message from the chatbot  
+3. User types a question in the text input field  
+4. User presses Enter or clicks "Send"  
+5. System displays the user’s message in the chat window and sends the query to the Dialogflow backend  
+6. System displays a "typing" indicator  
+7. System receives a response from the backend  
+8. System displays the bot’s response in the chat window  
+
+**Extensions:**
+- **E1: User Interacts with Quick Reply**  
+   1. Bot response includes quick reply buttons  
+   2. User clicks a quick reply  
+   3. System sends payload to backend as a new query  
+   4. Use case resumes from step 6  
+- **E2: Chatbot Initiates Tutorial**  
+   1. Backend detects intent `start.tutorial`  
+   2. Response includes tutorial action  
+   3. System triggers UC-008.4: Take Interactive Tutorial  
+- **E3: Backend Connection Fails**  
+   1. System request to backend fails (e.g., network/server issue)  
+   2. System displays error message ("Sorry, I'm having trouble connecting.")  
+   3. Use case ends  
+
+**Postconditions:**
+- On success: User receives chatbot response and/or quick reply options  
+- On failure: System displays error message, no bot response  
+
+---
+
+### UC-008.3: Access General Help
+**Actor:** Authenticated user  
+**Preconditions:** Help Menu is open  
+
+**Main Success Scenario (Browse FAQs):**
+1. User clicks "General Help" tab  
+2. System displays "Tutorials" and "Frequently Asked Questions" sections  
+3. User clicks "Frequently Asked Questions" header  
+4. System expands to show FAQ list  
+5. User clicks a question  
+6. System expands to show the answer  
+
+**Extensions:**
+- **E1: User Launches a Tutorial**  
+   1. User clicks "Tutorials" header  
+   2. System expands to show available tutorials  
+   3. User clicks a specific tutorial (e.g., "Dashboard Tutorial")  
+   4. System triggers UC-008.4: Take Interactive Tutorial  
+
+**Postconditions:**
+- On success: User finds relevant help information or launches a tutorial  
+
+---
+
+### UC-008.4: Take Interactive Tutorial
+**Actor:** Authenticated user  
+**Preconditions:** Tutorial has been requested by chatbot or General Help menu  
+
+**Main Success Scenario:**
+1. System closes Help Menu  
+2. System displays an overlay and highlights the first UI element with a tooltip  
+3. User reads tooltip and clicks "Next"  
+4. System highlights next UI element in the sequence  
+5. Steps 3–4 repeat until final step  
+6. User clicks "Close" on final tooltip  
+7. System removes overlay and tooltips  
+
+**Extensions:**
+- **E1: Navigation Required**  
+   1. System detects user not on correct page  
+   2. System displays confirmation popup ("Navigate to correct page?")  
+   3. User clicks "Yes"  
+   4. System navigates to required page  
+   5. Use case resumes from step 1  
+- **E2: User Declines Navigation**  
+   1. In step 3 of E1, user clicks "No"  
+   2. System closes popup and aborts tutorial  
+- **E3: User Aborts Tutorial**  
+   1. At any step, user clicks "Close" on tooltip  
+   2. System immediately removes overlay and tooltips  
+
+**Postconditions:**
+- On success: User is guided through all tutorial steps  
+- On failure: Tutorial does not start or is aborted  
 
 ---
 
