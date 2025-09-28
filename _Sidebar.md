@@ -17,3 +17,4 @@
 - [Technical Installation](Technical-Installation)
 - [Coding Standards](Coding-Standards)
 - [Branching Strategy](Branching-Strategy)
+- [Non-functional Testing and Monitoring](Non-functional Testing and Monitoring)
