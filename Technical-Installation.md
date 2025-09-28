@@ -138,7 +138,7 @@ docker-compose logs -f
 #### Move to the production directory
 
 ```bash
-cd deployments/production
+cd deployment/dockerfiles/production
 ```
 
 #### Copy the environment variables
@@ -156,19 +156,6 @@ Copy-Item .env.Example .env
 **macOS/Linux:**
 ```bash
 cp .env.Example .env
-```
-
-#### Configure production environment variables
-
-**Important**: Before deploying to production, update the `.env` file with appropriate production values:
-
-```bash
-# Edit the .env file with production-specific configurations
-# - Database credentials
-# - API keys
-# - Security tokens
-# - Domain names
-# - SSL certificates
 ```
 
 #### Deploy using Docker Compose
