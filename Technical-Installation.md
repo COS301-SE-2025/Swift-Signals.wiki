@@ -50,7 +50,7 @@ Before installing Swift Signals, ensure you have the following software installe
 
 ```bash
 git clone https://github.com/COS301-SE-2025/Swift-Signals.git
-cd SwiftSignals
+cd Swift-Signals
 ```
 
 ### For Development
@@ -58,7 +58,7 @@ cd SwiftSignals
 #### Move to the development directory
 
 ```bash
-cd deployments/development
+cd deployment/dockerfiles/development
 ```
 
 #### Copy the environment variables
