@@ -2,8 +2,6 @@
 
 This page outlines the **non-functional testing, code quality, and monitoring strategies** used in the project. These tools ensure the system is **maintainable, reliable, performant, and observable** during production.
 
----
-
 ## 1. Unit Testing
 **Tooling:**  
 - Python: `pytest`  
@@ -17,8 +15,6 @@ This page outlines the **non-functional testing, code quality, and monitoring st
 
 **Reasoning:**  
 Unit tests form the **foundation of code reliability**, allowing safe refactoring and confidence that modules behave correctly before integration.
-
----
 
 ## 2. Linting
 **Tooling:**  
@@ -34,8 +30,6 @@ Unit tests form the **foundation of code reliability**, allowing safe refactorin
 **Reasoning:**  
 Consistent and clean code reduces bugs and eases collaboration. Automated linting ensures **all commits adhere to standards**, regardless of the developer.
 
----
-
 ## 3. Formatting
 **Tooling:**  
 - Python: `black`  
@@ -48,8 +42,6 @@ Consistent and clean code reduces bugs and eases collaboration. Automated lintin
 **Reasoning:**  
 Consistent formatting makes code **easier to read and maintain**, allowing developers to focus on functionality rather than style.
 
----
-
 ## 4. Sentry (Error Monitoring & Observability)
 **Tooling:** Sentry integrated in both backend and frontend.  
 
@@ -60,8 +52,6 @@ Consistent formatting makes code **easier to read and maintain**, allowing devel
 
 **Reasoning:**  
 Sentry ensures **production reliability**, allowing developers to triage, fix, and prevent recurrence of errors quickly.
-
----
 
 ## 5. Cypress (End-to-End Testing)
 **Tooling:** Cypress automated testing framework.  
@@ -74,8 +64,6 @@ Sentry ensures **production reliability**, allowing developers to triage, fix, a
 **Reasoning:**  
 Cypress ensures the **whole system works as expected from the user perspective**, safeguarding critical flows such as forms, logins, or dashboards.
 
----
-
 ## 6. Pingdom (Uptime & Performance Monitoring)
 **Tooling:** Pingdom synthetic monitoring.  
 
@@ -87,8 +75,6 @@ Cypress ensures the **whole system works as expected from the user perspective**
 **Reasoning:**  
 Pingdom validates **system reliability from a user perspective**, ensuring SLAs are met and downtime is detected immediately.
 
----
-
 ## 7. JMeter (Load & Performance Testing)
 **Tooling:** Apache JMeter  
 
@@ -99,8 +85,6 @@ Pingdom validates **system reliability from a user perspective**, ensuring SLAs 
 
 **Reasoning:**  
 Performance testing ensures the system is **responsive and resilient** under expected and peak loads, complementing functional and unit tests.
-
----
 
 ## 8. Integration & CI/CD Strategy
 - **Linting and formatting** (`flake8`, `black`, ESLint, Prettier) prevent style drift and enforce best practices.  
