@@ -1,3 +1,4 @@
 Deployment Model
 
-<img width="1350" height="686" alt="Screenshot 2025-08-19 174207" src="https://github.com/user-attachments/assets/f8ce75c1-e6ea-4f53-a394-9500e1048472" />
+
+<img width="1191" height="783" alt="Deployment" src="https://github.com/user-attachments/assets/aa836dfa-6645-451f-a5f4-d4da97e2b9e5" />
